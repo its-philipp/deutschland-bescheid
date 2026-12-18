@@ -2,7 +2,7 @@
 import '../styles/global.css';
 import IconSprite from '../components/IconSprite.astro';
 import { SITE_NAME, GITHUB_REPO, absoluteUrl } from '../lib/site';
-import { adsEnabled, adsenseScriptUrl } from '../lib/ads';
+import { ADSENSE_ACCOUNT, adsEnabled, adsenseScriptUrl } from '../lib/ads';
 
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -73,6 +73,7 @@ const canonical = path === null ? null : absoluteUrl(path);
     {/* Nur wenn eine Kennung gesetzt ist — solange sie leer ist, erreicht kein
         Anzeigenskript die Seite, und genau das macht den Satz „setzt keine
         Cookies" in der Datenschutzerklärung nachprüfbar. */}
+    <meta name="google-adsense-account" content={ADSENSE_ACCOUNT} />
     {adsEnabled && <script is:inline async src={adsenseScriptUrl()} crossorigin="anonymous"></script>}
   </head>
   <body class="min-h-screen bg-ground font-sans text-ink antialiased">
@@ -95,6 +96,11 @@ const canonical = path === null ? null : absoluteUrl(path);
         ganze Website (Portfolio-Lehre vom 2026-08-15). */}
     <main id="inhalt" class="mx-auto max-w-4xl px-4 py-10">
       <slot />
+      <aside class="mt-10 max-w-prose border-t border-rule pt-4 text-sm text-ink-soft">
+        Verantwortlich für die Inhalte ist Philipp Trinh.
+        <a class="underline underline-offset-2" href="/ueber-uns/#pruefung">So prüfen wir Quellen und Fristen</a>
+        · <a class="underline underline-offset-2" href="/kontakt/">Fehler melden</a>
+      </aside>
     </main>
 
     <footer class="mt-16 border-t border-rule bg-paper">

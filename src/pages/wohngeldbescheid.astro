@@ -1,4 +1,5 @@
 ---
+import { muster } from '../data/beispielwerte';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { jahrAus } from '../lib/jahr';
 import AdSlot from '../components/AdSlot.astro';
@@ -38,6 +39,11 @@ import {
  *    der Tabelle, nicht nur im Datensatz.
  */
 const stufen = HOECHSTBETRAEGE.mietenstufen;
+const tabellenwert = HOECHSTBETRAEGE.zeilen.find(z => z.haushaltsmitglieder === '1')!.betraege[stufen.indexOf('IV')];
+const klima = KLIMAKOMPONENTE.zeilen.find(z => z.haushaltsmitglieder === '1')!.betrag!;
+const heizung = HEIZKOSTEN.zeilen.find(z => z.haushaltsmitglieder === '1')!.gesamt!;
+const deckel = tabellenwert + klima;
+const basis = Math.min(muster.miete, deckel);
 ---
 
 {/* Jahr aus dem Erhebungsdatum, nicht aus `gilt_ab` und nicht aus der Uhr. Diese
@@ -45,7 +51,7 @@ const stufen = HOECHSTBETRAEGE.mietenstufen;
     der letzten Anpassung zurück, obwohl die Beträge gelten (lib/jahr.ts). */}
 <BaseLayout
   title={`Wohngeldbescheid verstehen: Höchstbetrag, Mietenstufe, Frist ${jahrAus(ERHOBEN_AM)}`}
-  description="Was Mietenstufe, Höchstbetrag und Gesamteinkommen im Wohngeldbescheid bedeuten — mit den Tabellen aus dem Gesetz und den häufigsten Fehlern."
+  description="Wohngeldbescheid prüfen und die Miete nachrechnen. Beispiel für eine Person in Mietenstufe IV mit Klimakomponente, Heizkosten und Höchstbetrag."
   path="/wohngeldbescheid/"
 >
   <nav class="text-[14px] text-ink-mute" aria-label="Sie sind hier">
@@ -55,6 +61,7 @@ const stufen = HOECHSTBETRAEGE.mietenstufen;
   <h1 class="mt-2 font-display text-[clamp(1.9rem,5vw,2.75rem)] leading-tight text-ink">
     Der Wohngeldbescheid und seine vier Größen
   </h1>
+  <a class="mt-3 inline-block underline underline-offset-2" href="#rechenbeispiel">Direkt zum Rechenbeispiel</a>
   <p class="mt-4 max-w-prose text-ink-soft">
     Wohngeld hängt an genau drei Zahlen und einer Tabelle: wie viele Menschen
     im Haushalt zählen, wie hoch die Miete ist, wie hoch das Einkommen — und
@@ -235,6 +242,9 @@ const stufen = HOECHSTBETRAEGE.mietenstufen;
       {' '}({FREIBETRAEGE.grundrentenfreibetrag.legal_basis}).{' '}
       {FREIBETRAEGE.grundrentenfreibetrag.hinweis}
     </p>
+  </section>
+
+  <section id="rechenbeispiel" class="mt-10 max-w-prose border-l-4 border-marker bg-paper p-5"> <h2 class="font-display text-xl text-ink">Wie viel Miete geht in die Rechnung ein?</h2> <p class="mt-3 text-ink-soft">Eine Person in Mietenstufe IV hat im Beispiel eine anrechenbare Miete vor Begrenzung von {euro(muster.miete)}. Für die Tabelle bis {isoToGerman(HOECHSTBETRAEGE.gilt_bis)} liegt die Grenze mit Klimakomponente bei {euro(tabellenwert)} + {euro(klima)} = {euro(deckel)}. Der kleinere der beiden Werte zählt. Hinzu kommt die Heizkostenentlastung. Nach § 11 Abs. 1 WoGG gehen damit <strong>{euro(basis)} + {euro(heizung)} = {euro(basis + heizung)}</strong> in die Formel ein. Wie viel Wohngeld ausgezahlt wird, hängt auch vom Einkommen ab.</p>
   </section>
 
   <Pruefpunkte punkte={PRUEFPUNKTE} />

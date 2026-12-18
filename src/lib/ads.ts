@@ -1,18 +1,17 @@
 /**
- * Werbung — eine Konstante steuert alles.
- *
- * `ADSENSE_CLIENT` treibt den Script-Tag, `/ads.txt` und die Abschnitte der
- * Datenschutzerklärung. Solange sie leer ist, erreicht **kein**
- * Anzeigenskript die Seite — und nur deshalb ist „setzt keine Cookies"
- * nachprüfbar statt versprochen.
+ * ADSENSE_ACCOUNT verifies ownership and supplies ads.txt. Keep delivery off
+ * until consent and privacy settings are ready.
  *
  * **EWR-Auslieferung braucht eine zertifizierte CMP** (root CLAUDE.md);
  * Googles eigene liegt in der AdSense-Oberfläche unter „Datenschutz und
  * Mitteilungen". Ein selbstgebauter Cookie-Banner ist keine Lösung.
  */
-export const ADSENSE_CLIENT = '';
+// Ownership verification is independent of ad delivery and consent setup.
+export const ADSENSE_ACCOUNT = 'ca-pub-1252540428933200';
+export const adsEnabled = false;
+export const ADSENSE_CLIENT = adsEnabled ? ADSENSE_ACCOUNT : '';
 
-export const adsEnabled = ADSENSE_CLIENT !== '';
+
 
 /**
  * Auto-Ads bleiben aus. Google setzt sie sonst zwischen das Datumsfeld und
@@ -33,6 +32,5 @@ export function adsenseScriptUrl(): string {
 }
 
 export function adsTxt(): string {
-  if (!adsEnabled) return '';
-  return `google.com, ${ADSENSE_CLIENT}, DIRECT, f08c47fec0942fa0\n`;
+  return `google.com, ${ADSENSE_ACCOUNT.slice(3)}, DIRECT, f08c47fec0942fa0\n`;
 }

@@ -1,4 +1,5 @@
 ---
+import { muster } from '../data/beispielwerte';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AdSlot from '../components/AdSlot.astro';
 import Bescheidauszug from '../components/Bescheidauszug.astro';
@@ -19,11 +20,13 @@ import { PRUEFPUNKTE, RDG_GRENZE, STUFEN } from '../data/grundsicherungsgeld';
  * Bescheid falsch ist.
  */
 const stufe1 = STUFEN.find((s) => s.nummer === 1)!;
+import { euro } from '../lib/format';
+const bedarf = stufe1.betrag + muster.unterkunft;
 ---
 
 <BaseLayout
   title="Grundsicherungsgeld-Bescheid verstehen (früher Bürgergeld)"
-  description="Was Regelbedarf, Mehrbedarf, Unterkunftskosten und Einkommensanrechnung im Bescheid bedeuten — mit den häufigsten Fehlerstellen."
+  description="Grundsicherungsgeld im Bescheid prüfen. Beispiel für Alleinstehende mit Regelbedarf, Unterkunft, bereinigtem Einkommen und monatlichem Zahlbetrag."
   path="/grundsicherungsgeld-bescheid/"
 >
   <nav class="text-[14px] text-ink-mute" aria-label="Sie sind hier">
@@ -33,6 +36,7 @@ const stufe1 = STUFEN.find((s) => s.nummer === 1)!;
   <h1 class="mt-2 font-display text-[clamp(1.9rem,5vw,2.75rem)] leading-tight text-ink">
     Den Bescheid Zeile für Zeile verstehen
   </h1>
+  <a class="mt-3 inline-block underline underline-offset-2" href="#rechenbeispiel">Direkt zum Rechenbeispiel</a>
   <p class="mt-4 max-w-prose text-ink-soft">
     Ein Bewilligungsbescheid besteht aus wenigen Bausteinen, die immer gleich
     heißen. Wer sie einmal kennt, findet in jedem weiteren Bescheid dieselben
@@ -79,6 +83,9 @@ const stufe1 = STUFEN.find((s) => s.nummer === 1)!;
   <div class="mt-10">
     <AdSlot />
   </div>
+
+  <section id="rechenbeispiel" class="mt-10 max-w-prose border-l-4 border-marker bg-paper p-5"> <h2 class="font-display text-xl text-ink">Vom Bedarf zum Zahlbetrag</h2> <p class="mt-3 text-ink-soft">Eine alleinstehende Person hat im Beispiel keinen Mehrbedarf. Das Jobcenter erkennt {euro(muster.unterkunft)} für Unterkunft und Heizung an. Mit dem Regelbedarf ergibt sich {euro(stufe1.betrag)} + {euro(muster.unterkunft)} = {euro(bedarf)}. Nach Abzug von {euro(muster.anrechenbar)} bereits bereinigtem Einkommen bleiben <strong>{euro(bedarf-muster.anrechenbar)}</strong>. Prüfen Sie bei einer kleineren Überweisung, ob ein Teil der Leistung direkt an den Vermieter ging.</p>
+  </section>
 
   <section class="mt-14">
     <h2 class="font-display text-2xl text-ink">Die Bausteine und ihre bekannten Fehlerstellen</h2>
