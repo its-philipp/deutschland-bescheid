@@ -125,3 +125,7 @@ for (const [aufgabeZurPost, land, ende] of regionaleFaelle) {
 }
 console.log(regionaleFaelle.length, 'Landesfälle bestanden.');
 assert.equal(berechneFrist({ aufgabeZurPost: '2024-10-27', land: 'HH', belehrungFehltOderFalsch: true }).fristende, '2025-11-03');
+
+assert.equal(berechneFrist({ aufgabeZurPost: '2026-06-08' }).fristende, '2026-07-13');
+assert.equal(berechneFrist({ bekanntgabe: '2026-06-16' }).fristende, '2026-07-16');
+assert.equal(berechneFrist({ bekanntgabe: '2026-06-16', imAusland: true }).fristende, '2026-09-16');

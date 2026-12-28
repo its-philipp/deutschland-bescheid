@@ -5,7 +5,7 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "npm run check:fristen && astro build",
     "preview": "astro preview",
     "check": "astro check",
     "check:fristen": "node --import tsx scripts/check-fristen.mjs",

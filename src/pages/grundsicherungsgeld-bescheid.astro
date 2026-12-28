@@ -1,4 +1,5 @@
 ---
+import Quellen from '../components/Quellen.astro';
 import BescheidCheck from '../components/BescheidCheck.astro';
 import Prueffrage from '../components/Prueffrage.astro';
 import { muster } from '../data/beispielwerte';
@@ -6,7 +7,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import AdSlot from '../components/AdSlot.astro';
 import Bescheidauszug from '../components/Bescheidauszug.astro';
 import Disclaimer from '../components/Disclaimer.astro';
-import { PRUEFPUNKTE, RDG_GRENZE, STUFEN } from '../data/grundsicherungsgeld';
+import { ERHOBEN_AM, QUELLEN, PRUEFPUNKTE, RDG_GRENZE, STUFEN } from '../data/grundsicherungsgeld';
 
 /**
  * Die Erklärseite zum Grundsicherungsgeld-Bescheid (queue task 5.4).
@@ -186,6 +187,7 @@ const bedarf = stufe1.betrag + muster.unterkunft;
     </p>
   </section>
 
+  <Quellen quellen={QUELLEN} erhobenAm={ERHOBEN_AM} einleitung="Quellen für die Regelbedarfe und Prüfpunkte, abgerufen am" />
   <Disclaimer />
 
   <div class="mt-10">
