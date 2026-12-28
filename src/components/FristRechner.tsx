@@ -54,6 +54,11 @@ export default function FristRechner() {
         Für <a href="/wohngeldbescheid/" class="underline">Wohngeld</a> und{' '}
         <a href="/bafoeg-bescheid-widerspruch/" class="underline">BAföG</a> prüfen Sie den Rechtsweg gesondert.
       </p>
+      <p class="mb-4 border-l-4 border-marker pl-3 text-[15px]">
+        <strong>Schon einmal mit der Option „Ausland“ gerechnet?</strong>{' '}
+        Bitte prüfen Sie das Ergebnis erneut. Die frühere Version hat auch bei Auslandsbriefen
+        vier Posttage angesetzt. <a class="underline" href="/ueber-uns/#korrektur">Was sich geändert hat</a>
+      </p>
       <label class="block font-semibold" for="modus">Welches Datum kennen Sie?</label>
       <select id="modus" class="mt-2 mb-4 w-full border bg-paper p-3"
         value={modus} onChange={e => { setModus(e.currentTarget.value); setDatum(''); }}>

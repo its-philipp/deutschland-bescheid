@@ -11,7 +11,7 @@ import type { Quelle } from '../data/bescheid';
  * gelesen hat — es wird nicht aus dem Kalender gesetzt.
  */
 interface Props {
-  quellen: Quelle[];
+  quellen: Pick<Quelle, 'label' | 'url'>[];
   erhobenAm: string;
   einleitung?: string;
 }
