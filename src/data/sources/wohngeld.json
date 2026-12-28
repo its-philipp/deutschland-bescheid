@@ -94,7 +94,7 @@
       "folge_fuer_das_projekt": "Ratgeber, die weiterhin eine 50-Euro-Grenze nennen, zitieren eine ausgelaufene Vorschrift. Die Seite darf sie nicht als geltendes Recht führen. Dass eine Norm im Gesetzestext steht, heißt nicht, dass sie noch wirkt — der Auslauftermin steht im Normtext selbst."
     },
     "BEFUND_4_die_betraege_haben_ein_bekanntes_verfallsdatum": {
-      "sachverhalt": "Nach § 43 Abs. 4 WoGG werden die Höchstbeträge (Anlage 1) und die Rechengrößen (Anlagen 2 und 3) am 1. Januar jedes zweiten Jahres fortgeschrieben, erstmals zum 1. Januar 2025. Die hier erhobenen Werte tragen die Fundstelle BGBl. 2024 I Nr. 314 und gelten damit bis zum 31. Dezember 2026; die nächste Fortschreibung wirkt zum 1. Januar 2027.",
+      "sachverhalt": "Nach § 43 Abs. 4 WoGG werden die Höchstbeträge (Anlage 1) und die Rechengrößen (Anlagen 2 und 3) am 1. Januar jedes zweiten Jahres fortgeschrieben, erstmals zum 1. Januar 2025. Die hier erhobenen Werte tragen die Fundstelle BGBl. 2024 I Nr. 314 und sind hier bis Dezember 2026 geprüft. Der Bundestag hat am 11.12.2026 die Aussetzung der Fortschreibung für 2027 beschlossen. Verkündung separat prüfen.",
       "folge_fuer_das_projekt": "Der Datensatz führt `gilt_bis` und `naechste_fortschreibung` mit. Das ist die Lehre aus der BEG-EM-Erhebung vom 2026-08-03: ein Datensatz, der planmäßig zu einem bekannten Termin veraltet, muss diesen Termin selbst mitführen, statt ihn dem nächsten Leser zu überlassen."
     }
   },
@@ -103,7 +103,7 @@
     "fundstelle_anlage": "BGBl. 2024 I Nr. 314",
     "gilt_ab": "2025-01-01",
     "gilt_bis": "2026-12-31",
-    "naechste_fortschreibung": "2027-01-01",
+    "naechste_fortschreibung": null,
     "einheit": "Euro im Monat",
     "mietenstufen": ["I", "II", "III", "IV", "V", "VI", "VII"],
     "zeilen": [

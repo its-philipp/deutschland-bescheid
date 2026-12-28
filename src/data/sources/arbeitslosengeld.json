@@ -252,13 +252,20 @@
         "erklaerung": "Ist das Arbeitslosengeld für einen vollen Kalendermonat zu zahlen, wird dieser mit 30 Tagen angesetzt. Laufende Geldleistungen werden regelmäßig monatlich nachträglich ausgezahlt."
       }
     ],
+    "rechengroessen_2027": {
+      "geprueft": "2026-12-28",
+      "bezugsgroesse_monatlich_eur": 4130,
+      "beitragsbemessungsgrenze_allgemeine_rv_monatlich_eur": 8850,
+      "bezugsquelle": "https://www.deutsche-rentenversicherung.de/Nordbayern/DE/Presse-Experten/Pressemitteilungen/2026/2026-12-23-aenderungen-grv-2027",
+      "grenzquelle": "https://www.bundesregierung.de/breg-de/aktuelles/beitragsbemessungsgrenzen-2027-2454638"
+    },
     "rechengroessen_2026": {
       "fundstelle": "Sozialversicherungsrechengrößen-Verordnung 2026 vom 24. November 2025 (BGBl. 2025 I Nr. 278), in Kraft seit 1. Januar 2026",
       "bezugsgroesse_jaehrlich_eur": 47460,
       "bezugsgroesse_monatlich_eur": 3955,
       "beitragsbemessungsgrenze_allgemeine_rv_jaehrlich_eur": 101400,
       "beitragsbemessungsgrenze_allgemeine_rv_monatlich_eur": 8450,
-      "gilt_fuer": "Ansprüche, die im Jahr 2026 entstehen; die Verordnung wird jährlich neu erlassen, der Wert für 2027 ist hier nicht erfasst.",
+      "gilt_fuer": "Vergleichswerte für das Jahr 2026.",
       "norm": "§ 1 und § 4 SVBezGrV 2026"
     },
     "hinweis": "§ 153 Abs. 1 Satz 2 SGB III nennt als Abzüge nur die Sozialversicherungspauschale, die Lohnsteuer und den Solidaritätszuschlag; Kirchensteuer steht dort nicht. Die Pauschale beträgt nach dem heute geltenden Text 20 Prozent des Bemessungsentgelts. Die Lohnsteuer wird aus dem Programmablaufplan des Bundesfinanzministeriums nach der zu Beginn des Jahres der Anspruchsentstehung gebildeten Lohnsteuerklasse ermittelt; diese Tabelle ist hier nicht abgebildet, der Eurobetrag lässt sich deshalb auf dieser Seite nicht nachrechnen."
@@ -583,7 +590,7 @@
       "pruefen": [
         "Prüfen Sie, ob der Bescheid ausdrücklich ein fiktives Bemessungsentgelt ansetzt und ob dies damit begründet ist, dass auch im auf zwei Jahre erweiterten Bemessungsrahmen keine 150 Tage mit Anspruch auf Arbeitsentgelt festgestellt werden konnten.",
         "Prüfen Sie, welcher der Qualifikationsgruppen 1 bis 4 Sie zugeordnet wurden und ob diese der Beschäftigung entspricht, auf die die Agentur ihre Vermittlungsbemühungen in erster Linie erstreckt (§ 152 Abs. 2).",
-        "Prüfen Sie, welche Bezugsgröße zugrunde liegt; für 2026 beträgt sie 47.460 Euro jährlich (SVBezGrV 2026 § 1)."
+        "Prüfen Sie, welche Bezugsgröße zugrunde liegt; 2026 beträgt sie 47.460 Euro jährlich, 2027 sind es 49.560 Euro."
       ]
     },
     {
@@ -1416,7 +1423,7 @@
     "Die Fachlichen Weisungen der Bundesagentur für Arbeit zum SGB III wurden nicht gelesen. Wie die Agentur die Anspruchsdauer von Monaten in Kalendertage umrechnet und wie sie Einzelfragen (etwa den wichtigen Grund bei der Sperrzeit) handhabt, steht nicht im Gesetzestext und ist deshalb nicht im Datensatz.",
     "Der Programmablaufplan für die Lohnsteuer (§ 51 Abs. 4 Nr. 1a EStG, § 39b EStG), der Satz des Solidaritätszuschlags samt Freigrenze (SolZG), der ermäßigte Beitragssatz nach § 243 SGB V, der durchschnittliche Zusatzbeitragssatz nach § 242a SGB V und der Beitragssatz nach § 55 SGB XI wurden nicht gelesen. Aus diesem Datensatz lässt sich daher kein Eurobetrag des Leistungsentgelts errechnen.",
     "Der Mindestlohn nach der aktuellen Mindestlohnverordnung und die tarifliche Wochenarbeitszeit für Tarifbeschäftigte des Bundes, die § 152 Abs. 2 Nr. 4 für die Qualifikationsgruppe 4 voraussetzt, wurden nicht erhoben; die Mindestbeträge der Gruppe 4 sind daher nicht beziffert. Die Beträge der Gruppen 1 bis 3 (ein Dreihundertstel, ein Dreihundertsechzigstel, ein Vierhundertfünfzigstel der Bezugsgröße) sind als Bruchteile belegt, aber nicht in Euro umgerechnet.",
-    "Die Bezugsgröße (47.460 Euro jährlich) und die Beitragsbemessungsgrenze der allgemeinen Rentenversicherung (101.400 Euro jährlich) sind für 2026 mit amtlicher Fundstelle (SVBezGrV 2026, BGBl. 2025 I Nr. 278) belegt. Für Ansprüche, die ab 2027 entstehen, gilt die neue Verordnung; sie liegt am 2026-11-15 noch nicht vor und ist nicht erfasst. Der Datensatz muss zum Jahreswechsel aktualisiert werden.",
+    "Die Bezugsgröße (47.460 Euro jährlich) und die Beitragsbemessungsgrenze der allgemeinen Rentenversicherung (101.400 Euro jährlich) sind für 2026 mit amtlicher Fundstelle (SVBezGrV 2026, BGBl. 2025 I Nr. 278) belegt. Die monatlichen Werte für 2027 stehen separat unter rechengroessen_2027.",
     "Die Verknüpfung von § 151 Abs. 1 (beitragspflichtiges Arbeitsentgelt) mit der Beitragsbemessungsgrenze folgt aus dem Wortlaut von § 151 Abs. 1 in Verbindung mit § 341 Abs. 3 und 4 SGB III; eine Bestätigung aus Verwaltungsvorschriften oder Rechtsprechung wurde nicht gesucht.",
     "§ 447 Abs. 1 SGB III ordnet für Personen, die nach dem 31. Dezember 2019 nicht in einem Versicherungspflichtverhältnis gestanden haben, die Anwendung der §§ 142, 143 und 147 in der bis zum 31. Dezember 2019 geltenden Fassung an. Diese Fassung ist nicht gelesen und nicht erfasst; die hier genannten Werte gelten für den Regelfall nach heutigem Text.",
     "Anspruch bei beruflicher Weiterbildung (§ 144), Leistungsfortzahlung bei Krankheit (§ 146), Nahtlosigkeit (§ 145), Teilarbeitslosengeld, Erstattungs- und Aufhebungsbescheide (§§ 45, 48 SGB X, § 330 Abs. 2 und 3 SGB III) sowie Zuständigkeiten innerhalb der Widerspruchsstelle der Bundesagentur sind nicht erhoben; der Datensatz betrifft den Bewilligungsbescheid.",

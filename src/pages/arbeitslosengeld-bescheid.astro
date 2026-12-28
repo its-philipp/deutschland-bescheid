@@ -8,7 +8,6 @@ import Icon from '../components/Icon.astro';
 import Pruefpunkte from '../components/Pruefpunkte.astro';
 import Quellen from '../components/Quellen.astro';
 import { euro } from '../lib/format';
-import { jahrAus } from '../lib/jahr';
 import {
   ABZUEGE,
   ANSPRUCHSDAUER,
@@ -39,10 +38,11 @@ import {
  * regelt (Stichtag, Wechsel). Keine Empfehlung, welche Klasse günstiger wäre.
  */
 const r = RECHENWEG.rechengroessen_2026;
+const neu = RECHENWEG.rechengroessen_2027;
 ---
 
 <BaseLayout
-  title={`Arbeitslosengeld-Bescheid verstehen: Betrag, Dauer ${jahrAus(ERHOBEN_AM)}`}
+  title="Arbeitslosengeld-Bescheid und Rechengrößen 2026/2027"
   description="Bemessungsentgelt, Leistungsentgelt, Leistungssatz: wie der Arbeitslosengeld-Bescheid rechnet, wie lange gezahlt wird und was Sperrzeit und Ruhen ändern."
   path="/arbeitslosengeld-bescheid/"
 >
@@ -73,6 +73,20 @@ const r = RECHENWEG.rechengroessen_2026;
   <div class="mt-10">
     <AdSlot />
   </div>
+
+  <section class="mt-10 max-w-prose border-l-4 border-marker pl-5">
+    <h2 class="font-display text-2xl text-ink">Welche Werte ändern sich 2027?</h2>
+    <p class="mt-3">Die monatliche Bezugsgröße steigt von {euro(r.bezugsgroesse_monatlich_eur)} auf
+      <strong>{euro(neu.bezugsgroesse_monatlich_eur)}</strong>. Die Beitragsbemessungsgrenze
+      der allgemeinen Rentenversicherung steigt von {euro(r.beitragsbemessungsgrenze_allgemeine_rv_monatlich_eur)}
+      auf <strong>{euro(neu.beitragsbemessungsgrenze_allgemeine_rv_monatlich_eur)}</strong> im Monat.</p>
+    <p class="mt-3">Sie verdienen in einem vollen Beitragsmonat 8.600 € brutto ohne Sonderzahlungen.
+      2026 liegen 150 € über der Grenze. 2027 liegt der ganze Lohn darunter. Die Differenz von 150 €
+      betrifft die Beitragsbasis. Wie hoch Ihr Arbeitslosengeld ausfällt, hängt auch vom Bemessungszeitraum
+      und den Abzügen ab.</p>
+    <p class="mt-3 text-sm">Geprüft am 28.12.2026 · <a class="underline" href={neu.bezugsquelle}>Deutsche Rentenversicherung</a>
+      und <a class="underline" href={neu.grenzquelle}>Bundesregierung</a></p>
+  </section>
 
   <section class="mt-14">
     <h2 class="font-display text-2xl text-ink">Der Rechenweg: vom Bruttolohn zum Tagesbetrag</h2>
@@ -107,7 +121,7 @@ const r = RECHENWEG.rechengroessen_2026;
         </ul>
       </article>
       <article class="border-t-4 border-marker bg-paper p-5">
-        <h3 class="font-display text-xl text-ink">Rechengrößen {jahrAus(ERHOBEN_AM)}</h3>
+        <h3 class="font-display text-xl text-ink">Rechengrößen 2026</h3>
         <p class="mt-1 text-[14px] text-ink-mute">{r.norm}</p>
         <ul class="mt-3 flex flex-col divide-y divide-rule border-y border-rule text-[15px]">
           <li class="flex items-baseline justify-between gap-4 py-3">

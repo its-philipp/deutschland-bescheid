@@ -32,7 +32,7 @@ export interface Hoechstbetraege {
   fundstelle_anlage: string;
   gilt_ab: string;
   gilt_bis: string;
-  naechste_fortschreibung: string;
+  naechste_fortschreibung: string | null;
   mietenstufen: string[];
   zeilen: HoechstbetragZeile[];
   hinweis: string;
