@@ -54,6 +54,7 @@ export interface FristErgebnis {
   fristbeginn: string;
   /** Letzter Tag, an dem der Widerspruch eingehen muss. */
   fristende: string;
+  fristendeVorVerschiebung: string;
   /** Kurzform des Wochentags, z. B. „Mo". */
   fristendeWochentag: string;
   /** Wurde nach § 64 Abs. 3 SGG auf den nächsten Werktag geschoben? */
@@ -91,23 +92,33 @@ function plusMonate(d: Date, monate: number): Date {
   return new Date(Date.UTC(jahr, monat, Math.min(tag, letzterTagImZielmonat)));
 }
 
-/**
- * Verschiebung nach § 64 Abs. 3 SGG auf den nächsten Werktag.
- *
- * **Nur Samstag und Sonntag.** Gesetzliche Feiertage sind überwiegend
- * Landesrecht — ein bundesweiter Rechner kann nicht wissen, welches Land
- * zuständig ist, und ein geratener Feiertag verschiebt eine Frist in die
- * falsche Richtung. Die Anzeige muss darauf hinweisen; diese Funktion tut
- * ausdrücklich nur, was sie sicher weiß.
- */
+// Gregorianische Osterformel nach Meeus/Jones/Butcher, UTC wie die Fristdaten.
+function ostersonntag(jahr: number): number {
+  const a = jahr % 19;
+  const b = Math.floor(jahr / 100);
+  const c = jahr % 100;
+  const f = Math.floor((b + 8) / 25);
+  const g = Math.floor((b - f + 1) / 3);
+  const h = (19 * a + b - Math.floor(b / 4) - g + 15) % 30;
+  const l = (32 + 2 * (b % 4) + 2 * Math.floor(c / 4) - h - c % 4) % 7;
+  const m = Math.floor((a + 11 * h + 22 * l) / 451);
+  const n = h + l - 7 * m + 114;
+  return Date.UTC(jahr, Math.floor(n / 31) - 1, n % 31 + 1);
+}
+
+function bundesweiterFeiertag(d: Date): boolean {
+  if (['01-01', '05-01', '10-03', '12-25', '12-26'].includes(zuIso(d).slice(5))) return true;
+  // Karfreitag, Ostermontag, Christi Himmelfahrt, Pfingstmontag
+  return [-2, 1, 39, 50].includes((d.getTime() - ostersonntag(d.getUTCFullYear())) / TAG);
+}
+
+// § 64 Abs. 3 SGG gilt hier nur für das Ende. Regionale Feiertage separat prüfen.
 function aufWerktag(d: Date): { datum: Date; verschoben: boolean } {
   let datum = d;
-  let verschoben = false;
-  while (datum.getUTCDay() === 0 || datum.getUTCDay() === 6) {
+  while ([0, 6].includes(datum.getUTCDay()) || bundesweiterFeiertag(datum)) {
     datum = new Date(datum.getTime() + TAG);
-    verschoben = true;
   }
-  return { datum, verschoben };
+  return { datum, verschoben: datum.getTime() !== d.getTime() };
 }
 
 export function berechneFrist(eingabe: FristEingabe): FristErgebnis {
@@ -136,6 +147,7 @@ export function berechneFrist(eingabe: FristEingabe): FristErgebnis {
   return {
     bekanntgabe: zuIso(bekanntgabe),
     fristbeginn: zuIso(fristbeginn),
+    fristendeVorVerschiebung: zuIso(roh),
     fristende: zuIso(fristende),
     fristendeWochentag: WOCHENTAGE[fristende.getUTCDay()],
     aufWerktagVerschoben: verschoben,

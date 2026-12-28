@@ -21,10 +21,6 @@ import { berechneFrist } from '../lib/frist';
  * derselben Funktion, die `check:fristen` gegen die Grenzfälle der Erhebung
  * prüft. Im Datensatz steht nur der Tag der Aufgabe zur Post; jedes weitere
  * Datum entsteht hier. Ein Beispiel kann damit nicht vom Rechner abweichen.
- *
- * Die Beispiele sind so gewählt, dass ihr Ende auf keinen bundeseinheitlichen
- * Feiertag fällt — der Rechner kennt nur Sonnabend und Sonntag, und ein
- * Beispiel, das an einem Feiertag endet, wäre falsch gerechnet.
  */
 const beispiele = daten.beispiele.map((b) => ({ ...b, ergebnis: berechneFrist({ aufgabeZurPost: b.aufgabe_zur_post }) }));
 ---

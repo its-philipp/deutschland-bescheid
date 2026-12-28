@@ -7,9 +7,7 @@
  *
  * Der Prüfer implementiert die sieben Regeln aus `widerspruchsfrist.json`
  * **noch einmal**, aus der Beschreibung heraus, und rechnet damit die dort
- * hinterlegten Beispiele nach. Er ruft den Rechner der Seite nicht auf: Eine
- * zweite Umsetzung derselben Regel ist die einzige Prüfung, die einen
- * Denkfehler in der ersten überhaupt finden kann.
+ * hinterlegten Beispiele nach. Zusätzlich prüfen wir die echte Rechenfunktion gegen feste Erwartungen.
  *
  * Die Kette, jeweils mit ihrer Fundstelle im Datensatz:
  *   1. Bekanntgabe = Aufgabe zur Post + 4 Tage (§ 37 Abs. 2 Satz 1 SGB X)
@@ -26,6 +24,8 @@
  *
  * Aufruf: npm run check:fristen
  */
+import { berechneFrist } from '../src/lib/frist.ts';
+import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 const daten = JSON.parse(readFileSync('src/data/sources/widerspruchsfrist.json', 'utf8'));
@@ -70,6 +70,8 @@ const fehler = [];
 let werte = 0;
 for (const b of daten.rechenbeispiele) {
   const gerechnet = frist(b.aufgabe_zur_post);
+  const live = berechneFrist({ aufgabeZurPost: b.aufgabe_zur_post });
+  assert.deepEqual([live.bekanntgabe, live.fristbeginn, live.fristende, live.fristendeWochentag], Object.values(gerechnet));
   for (const [feld, wert] of Object.entries(gerechnet)) {
     if (b[feld] === undefined) continue;
     werte++;
@@ -86,3 +88,22 @@ if (fehler.length) {
   process.exit(1);
 }
 console.log('Bekanntgabe, Fristbeginn, Fristende und Wochentag stimmen mit den hinterlegten Beispielen überein.');
+
+// Bundesbank, Feiertage in Deutschland 2027. Die Sollwerte sind unabhängig vom Algorithmus.
+const prueffaelle = [
+  ['2026-11-27', '2027-01-01', '2027-01-04'],
+  ['2026-11-21', '2026-12-25', '2026-12-28'],
+  ['2027-02-22', '2027-03-26', '2027-03-30'],
+  ['2027-04-02', '2027-05-06', '2027-05-07'],
+  ['2027-04-13', '2027-05-17', '2027-05-18'],
+  ['2026-12-02', '2027-01-06', '2027-01-06'], // nur regional
+  ['2026-12-28', '2027-02-01', '2027-02-01'], // Bekanntgabe bleibt Neujahr
+  ['2028-03-10', '2028-04-14', '2028-04-18'],
+];
+for (const [aufgabeZurPost, roh, ende] of prueffaelle) {
+  const e = berechneFrist({ aufgabeZurPost });
+  assert.equal(e.fristendeVorVerschiebung, roh, aufgabeZurPost);
+  assert.equal(e.fristende, ende, aufgabeZurPost);
+  assert.equal(e.aufWerktagVerschoben, roh !== ende, aufgabeZurPost);
+}
+console.log(prueffaelle.length, 'zusätzliche Kalenderfälle bestanden.');

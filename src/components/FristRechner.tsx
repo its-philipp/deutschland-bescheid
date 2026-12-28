@@ -15,10 +15,7 @@ import { isoLang } from '../lib/format';
  * 1. Die Vier-Tage-Regel des § 37 Abs. 2 SGB X ist eine **Fiktion**. Ist der
  *    Bescheid nachweislich später angekommen, zählt der tatsächliche Zugang —
  *    und im Zweifel muss die Behörde den Zugang beweisen, nicht der Bürger.
- * 2. **Gesetzliche Feiertage sind überwiegend Landesrecht.** Ein bundesweiter
- *    Rechner kann sie nicht raten. Verschoben wird deshalb nur über Samstag
- *    und Sonntag; fällt das Ergebnis auf einen Feiertag, verschiebt es sich
- *    noch weiter, und das steht dabei.
+ * 2. Bundesweite Feiertage werden berücksichtigt, regionale gesondert erläutert.
  * 3. Ist die Frist abgelaufen, ist der Fall **nicht** erledigt: Bei fehlender
  *    oder falscher Rechtsbehelfsbelehrung gilt ein Jahr (§ 66 Abs. 2 SGG),
  *    und daneben gibt es die Wiedereinsetzung (§ 67 SGG). Ein Rechner, der
@@ -100,16 +97,13 @@ export default function FristRechner() {
         ) : (
           <>
             <p class="text-[15px] text-ink-mute">
-              Ihr Widerspruch muss eingegangen sein bis
+              Voraussichtlicher letzter Tag für den Eingang Ihres Widerspruchs
             </p>
             <p class="mt-1 font-display text-[clamp(1.75rem,6vw,2.75rem)] leading-tight font-semibold text-ink">
               {isoLang(ergebnis.fristende)}
             </p>
             <p class="mt-1 text-[15px] text-ink-soft">
-              ein {ergebnis.fristendeWochentag === 'Sa' || ergebnis.fristendeWochentag === 'So'
-                ? 'Wochenendtag'
-                : 'Werktag'}
-              {' '}({ergebnis.fristendeWochentag})
+              {ergebnis.fristendeWochentag}
               {verbleibend >= 0
                 ? ` — das sind noch ${verbleibend} Tage`
                 : ` — das war vor ${Math.abs(verbleibend)} Tagen`}
@@ -136,7 +130,7 @@ export default function FristRechner() {
               </li>
               {ergebnis.aufWerktagVerschoben && (
                 <li class="flex flex-wrap justify-between gap-x-4 py-2">
-                  <span class="text-ink">Auf den nächsten Werktag verschoben</span>
+                  <span class="text-ink">{isoLang(ergebnis.fristendeVorVerschiebung)} entfällt wegen Wochenende oder Feiertag</span>
                   <span class="text-ink-mute">§ 64 Abs. 3 SGG</span>
                 </li>
               )}
@@ -147,9 +141,9 @@ export default function FristRechner() {
                 <strong>Zwei Dinge, die dieser Rechner nicht wissen kann.</strong> Die vier Tage
                 sind eine gesetzliche Annahme — kam der Bescheid nachweislich später, gilt der
                 tatsächliche Zugang, und im Zweifel muss die Behörde den Zugang beweisen
-                (§ 37 Abs. 2 Satz 3 SGB X). Und gesetzliche Feiertage sind überwiegend
-                Landesrecht: Fällt das Fristende auf einen Feiertag in Ihrem Bundesland,
-                verschiebt es sich noch einen Werktag weiter.
+                (§ 37 Abs. 2 Satz 3 SGB X). Der Rechner berücksichtigt Wochenenden und
+                bundesweite Feiertage. Prüfen Sie zusätzlich regionale Feiertage am maßgeblichen
+                Ort. Dann kann sich das Ende auf den nächsten Werktag verschieben.
               </p>
             </div>
 

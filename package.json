@@ -8,7 +8,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "check:fristen": "node scripts/check-fristen.mjs",
+    "check:fristen": "node --import tsx scripts/check-fristen.mjs",
     "check:links": "node scripts/check-links.mjs deutschland-bescheid.de",
     "check:runtime": "node scripts/check-runtime.mjs",
     "setup:playwright": "npm i --no-save playwright",
