@@ -22,26 +22,19 @@ import { landesfeiertag, type Land } from './landesfeiertage';
  * BAföG-Bescheide, die vor das Verwaltungsgericht führen, einen zweiten
  * Rechner mit drei Tagen zu bauen.
  *
- * **Diese Funktion gilt für alle vier Bescheidtypen dieser Seite.** Der Weg
- * über die VwGO (Wohngeld, BAföG) führt durch andere Vorschriften — § 70
- * Abs. 1 VwGO für den Monat, § 57 Abs. 2 VwGO i. V. m. § 222 ZPO und
- * §§ 187 Abs. 1, 188 Abs. 2 und 3 BGB für die Berechnung, § 222 Abs. 2 ZPO und
- * § 193 BGB für die Verschiebung auf den nächsten Werktag —, ergibt aber Tag
- * für Tag dasselbe Ergebnis wie das SGG. Was sich unterscheidet, sind die
- * Fundstellen und die Frage, ob überhaupt ein Widerspruch statthaft ist
- * (§ 68 Abs. 1 Satz 2 VwGO); beides tragen die Erklärseiten, nicht der Rechner.
+ * Die Dreimonatsfrist bei Auslandsbekanntgabe gilt hier nur nach § 84 SGG.
+ * Für VwGO-Verfahren ist der Rechtsbehelf gesondert zu prüfen.
  *
  * Bewusst ohne `Date`-Arithmetik über Zeitzonen: gerechnet wird auf UTC-Mitternacht,
  * weil ein Datum hier ein Kalendertag ist und keine Zeitangabe. Ein
  * Sommerzeitwechsel darf eine Frist nicht um einen Tag verschieben.
  */
 
-export interface FristEingabe {
-  /** Tag der Aufgabe zur Post, wie im Bescheid angegeben (ISO). */
-  aufgabeZurPost: string;
+export type FristEingabe = (
+  | { aufgabeZurPost: string; imAusland?: false }
+  | { bekanntgabe: string; imAusland?: boolean }
+) & {
   land?: Land;
-  /** Bekanntgabe im Ausland → drei Monate statt einem (§ 84 Abs. 1 SGG). */
-  imAusland?: boolean;
   /**
    * Fehlende oder unrichtige Rechtsbehelfsbelehrung → ein Jahr
    * (§ 66 Abs. 2 SGG). Der häufigste Rettungsanker, wenn die Monatsfrist
@@ -51,7 +44,7 @@ export interface FristEingabe {
 }
 
 export interface FristErgebnis {
-  /** Fingierte Bekanntgabe: Aufgabe zur Post + 4 Tage. */
+  /** Angegebene oder für Inlandsbriefe berechnete Bekanntgabe. */
   bekanntgabe: string;
   /** Erster Tag des Fristlaufs — der Tag nach der Bekanntgabe. */
   fristbeginn: string;
@@ -130,10 +123,10 @@ function aufWerktag(d: Date, land?: Land) {
 }
 
 export function berechneFrist(eingabe: FristEingabe): FristErgebnis {
-  const post = ausIso(eingabe.aufgabeZurPost);
-
-  // Schritt 1 — § 37 Abs. 2 Satz 1 SGB X: der VIERTE Tag, nicht der dritte.
-  const bekanntgabe = new Date(post.getTime() + 4 * TAG);
+  // § 37 Abs. 2 Satz 1 SGB X betrifft nur die Postübermittlung im Inland.
+  const bekanntgabe = 'bekanntgabe' in eingabe
+    ? ausIso(eingabe.bekanntgabe)
+    : new Date(ausIso(eingabe.aufgabeZurPost).getTime() + 4 * TAG);
 
   // Schritt 2 — § 64 Abs. 1 SGG: der Lauf beginnt am Folgetag.
   const fristbeginn = new Date(bekanntgabe.getTime() + TAG);

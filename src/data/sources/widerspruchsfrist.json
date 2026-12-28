@@ -49,7 +49,7 @@
   "rechenregeln": [
     {
       "schritt": 1,
-      "regel": "Bekanntgabe = Aufgabe zur Post + 4 Tage",
+      "regel": "Einfacher Inlandsbrief: Bekanntgabe = Aufgabe zur Post + 4 Tage",
       "legal_basis": "§ 37 Abs. 2 Satz 1 SGB X",
       "ausnahme": "Gilt nicht, wenn der Bescheid nicht oder später zugegangen ist. Im Zweifel muss die Behörde Zugang und Zeitpunkt nachweisen (Satz 3). Elektronische Übermittlung: ebenfalls vierter Tag nach Absendung (Satz 2); bei Bereitstellung zum Abruf vierter Tag nach Absendung der Benachrichtigung (Abs. 2a)."
     },

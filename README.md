@@ -15,12 +15,12 @@ hier.
 Nachprüfbar:
 
 - **Kein Backend.** Statischer Export ([Astro](https://astro.build),
-  `output: 'static'`). Der Fristenrechner ist eine Insel im Browser; es gibt
+  `output: 'static'`). Die Rechner laufen im Browser. Es gibt
   keinen Endpunkt, an den etwas gehen könnte.
 - **Keine Datenbank, kein Formular-Endpunkt, kein Analytics-Skript.** Schriften
   liegen im eigenen Bundle statt bei einem CDN.
 - **Die Fristenlogik ist der eine Teil, der still falsch sein könnte** — also
-  wird sie geprüft. `src/lib/frist.ts` rechnet, `scripts/check-fristen.ts`
+  wird sie geprüft. `src/lib/frist.ts` rechnet, `scripts/check-fristen.mjs`
   rechnet die dokumentierten Grenzfälle aus `src/data/sources/` dagegen:
   Monatsende ohne entsprechenden Tag, Fristende am Wochenende, Jahreswechsel.
 
@@ -47,6 +47,11 @@ npm install
 npm run check          # astro check
 npm run check:fristen  # Grenzfälle gegen die Fristenlogik
 npm run build
+
+# Optional mit Playwright und Chromium
+npm run setup:playwright
+npm run check:runtime
+node scripts/check-vergleiche.mjs
 ```
 
 ## Lizenz

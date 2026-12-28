@@ -31,15 +31,16 @@ const heuteIso = () => new Date().toISOString().slice(0, 10);
 export default function FristRechner() {
   const [land, setLand] = useState<Land | ''>('');
   const [datum, setDatum] = useState('');
-  const [imAusland, setImAusland] = useState(false);
+  const [modus, setModus] = useState('post');
   const [belehrung, setBelehrung] = useState(false);
 
   const gueltig = /^\d{4}-\d{2}-\d{2}$/.test(datum);
   const ergebnis = gueltig
     ? berechneFrist({
-        aufgabeZurPost: datum,
+        ...(modus === 'post'
+          ? { aufgabeZurPost: datum }
+          : { bekanntgabe: datum, imAusland: modus === 'ausland' }),
         land: land || undefined,
-        imAusland,
         belehrungFehltOderFalsch: belehrung,
       })
     : null;
@@ -47,11 +48,26 @@ export default function FristRechner() {
 
   return (
     <div class="border border-rule bg-paper p-5 sm:p-7">
+      <p class="mb-4 text-[15px]">
+        Für Widersprüche nach § 84 SGG, etwa gegen einen Rentenbescheid.
+        Steht in der Rechtsbehelfsbelehrung „Klage“, gilt dieser Rechner nicht.
+        Für <a href="/wohngeldbescheid/" class="underline">Wohngeld</a> und{' '}
+        <a href="/bafoeg-bescheid-widerspruch/" class="underline">BAföG</a> prüfen Sie den Rechtsweg gesondert.
+      </p>
+      <label class="block font-semibold" for="modus">Welches Datum kennen Sie?</label>
+      <select id="modus" class="mt-2 mb-4 w-full border bg-paper p-3"
+        value={modus} onChange={e => { setModus(e.currentTarget.value); setDatum(''); }}>
+        <option value="post">Versandtag eines einfachen Inlandsbriefs</option>
+        <option value="inland">Bekanntgabe im Inland</option>
+        <option value="ausland">Bekanntgabe im Ausland (§ 84 SGG)</option>
+      </select>
       <label class="block font-semibold text-ink" for="aufgabe">
-        Wann wurde der Bescheid zur Post gegeben?
+        {modus === 'post' ? 'Wann wurde der Bescheid zur Post gegeben?' : 'Wann wurde der Bescheid bekannt gegeben?'}
       </label>
       <p class="mt-1 text-[15px] text-ink-mute">
-        Verwenden Sie den Versandtag eines einfachen Inlandsbriefs. Das Ausstellungsdatum kann abweichen. Fragen Sie bei Unklarheit die Behörde und planen Sie vorsorglich mit dem früheren Termin.
+        {modus === 'post'
+          ? 'Das Briefdatum kann vom Versandtag abweichen. Kam der Brief später als vier Tage nach Versand an, wählen Sie „Bekanntgabe im Inland“ und tragen Sie den späteren Zugang ein.'
+          : 'Verwenden Sie nur den feststehenden Tag der Bekanntgabe. Es werden keine Posttage addiert. Klären Sie ein unsicheres Datum umgehend mit der Behörde.'}
       </p>
       <input
         id="aufgabe"
@@ -73,7 +89,7 @@ export default function FristRechner() {
         und Thüringens prüfen Sie separat. <a class="underline" href="https://www.bundesbank.de/de/aufgaben/unbarer-zahlungsverkehr/target/feiertagskalender-2027-749314">Kalender 2027 der Bundesbank</a></p>
 
       <fieldset class="mt-5">
-        <legend class="text-[15px] font-semibold text-ink">Trifft eines davon zu?</legend>
+        <legend class="text-[15px] font-semibold text-ink">Rechtsbehelfsbelehrung</legend>
         <label class="mt-2 flex items-start gap-2 text-[15px] text-ink">
           <input
             type="checkbox"
@@ -88,15 +104,6 @@ export default function FristRechner() {
               Also der Abschnitt, der erklärt, wie und wo Sie Widerspruch einlegen können.
             </span>
           </span>
-        </label>
-        <label class="mt-3 flex items-start gap-2 text-[15px] text-ink">
-          <input
-            type="checkbox"
-            checked={imAusland}
-            onChange={(e) => setImAusland((e.currentTarget as HTMLInputElement).checked)}
-            class="mt-1"
-          />
-          <span>Der Bescheid wurde im Ausland bekannt gegeben</span>
         </label>
       </fieldset>
 
@@ -123,9 +130,9 @@ export default function FristRechner() {
 
             <ol class="mt-5 flex flex-col divide-y divide-rule border-y border-rule text-[15px]">
               <li class="flex flex-wrap justify-between gap-x-4 py-2">
-                <span class="text-ink">Bekanntgabe (4 Tage nach Aufgabe zur Post)</span>
+                <span class="text-ink">Bekanntgabe {modus === 'post' ? '(4 Tage nach Aufgabe zur Post)' : '(Ihre Angabe)'}</span>
                 <span class="text-ink-mute">
-                  {isoLang(ergebnis.bekanntgabe)} · § 37 Abs. 2 SGB X
+                  {isoLang(ergebnis.bekanntgabe)}{modus === 'post' && ' · § 37 Abs. 2 SGB X'}
                 </span>
               </li>
               <li class="flex flex-wrap justify-between gap-x-4 py-2">
@@ -150,10 +157,10 @@ export default function FristRechner() {
 
             <div class="mt-5 border-l-4 border-marker bg-marker-tint px-4 py-3 text-[15px] text-ink">
               <p>
-                <strong>Zwei Dinge, die dieser Rechner nicht wissen kann.</strong> Die vier Tage
+                {modus === 'post' && <>Die vier Tage
                 sind eine gesetzliche Annahme — kam der Bescheid nachweislich später, gilt der
                 tatsächliche Zugang, und im Zweifel muss die Behörde den Zugang beweisen
-                (§ 37 Abs. 2 Satz 3 SGB X). Der Rechner berücksichtigt Wochenenden und
+                (§ 37 Abs. 2 Satz 3 SGB X). </>}Der Rechner berücksichtigt Wochenenden und
                 bundesweite Feiertage{land ? " sowie landesweite Feiertage in " + laender[land] : ". Wählen Sie bei Bedarf ein Bundesland"}. Örtliche Sonderregeln können das Ende verschieben.
               </p>
             </div>
@@ -162,7 +169,7 @@ export default function FristRechner() {
               <div class="mt-4 border-l-4 border-hinweis bg-hinweis-tint px-4 py-3 text-[15px] text-ink">
                 <p>
                   <strong>Abgelaufen heißt nicht aussichtslos.</strong> Fehlt im Bescheid die
-                  Rechtsbehelfsbelehrung oder ist sie falsch, beträgt die Frist ein Jahr
+                  Rechtsbehelfsbelehrung oder ist sie falsch, beträgt die Frist in der Regel ein Jahr
                   (§ 66 Abs. 2 SGG) — setzen Sie oben das Häkchen und rechnen Sie neu. Und wer
                   ohne eigenes Verschulden verhindert war, kann Wiedereinsetzung in den vorigen
                   Stand beantragen (§ 67 SGG).

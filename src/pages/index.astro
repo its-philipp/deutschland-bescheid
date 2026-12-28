@@ -33,11 +33,15 @@ const jahr = REGELBEDARF.gueltig_ab.slice(0, 4);
     Bis wann müssen Sie widersprechen?
   </h1>
   <p class="mt-4 max-w-prose text-ink-soft">
-    Ein Bescheid kommt, und irgendwo darin steht ein Satz über einen Monat.
-    Wann dieser Monat beginnt, ist die Frage, an der die meisten scheitern —
-    denn er läuft nicht ab dem Datum auf dem Brief. Tragen Sie das Datum ein,
-    und Sie sehen jeden Rechenschritt mit seiner Vorschrift.
+    Lesen Sie zuerst die Rechtsbehelfsbelehrung am Ende des Bescheids.
+    Sie nennt den Rechtsbehelf, die Frist und die zuständige Stelle.
+    Für den Fristbeginn zählt die Bekanntgabe. Das Datum oben im Brief
+    ist oft ein anderes.
   </p>
+  <nav class="mt-4 flex flex-wrap gap-x-5 gap-y-2" aria-label="Beträge prüfen">
+    <a class="underline" href="/wohngeldbescheid/#mietvergleich">Wohngeldmiete nachrechnen (2025/26)</a>
+    <a class="underline" href="/aufhebungs-und-erstattungsbescheid/#erstattungsvergleich">Jobcenter-Rückforderung prüfen</a>
+  </nav>
 
   <div class="mt-8">
     <FristRechner client:load />
