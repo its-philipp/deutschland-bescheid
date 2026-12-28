@@ -1,0 +1,14 @@
+---
+interface Props { frage: string }
+const { frage } = Astro.props;
+---
+<li class="border-t border-rule py-3 text-[15px]">
+  <label class="flex flex-wrap items-center justify-between gap-3">
+    <span class="max-w-prose">{frage}</span>
+    <select class="rounded border border-ink bg-paper px-3 py-2" autocomplete="off">
+      <option value="">Offen</option>
+      <option value="ok">Geklärt</option>
+      <option value="ask">Rückfrage</option>
+    </select>
+  </label>
+</li>

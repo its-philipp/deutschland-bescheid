@@ -47,6 +47,17 @@ const jahr = REGELBEDARF.gueltig_ab.slice(0, 4);
     <AdSlot />
   </div>
 
+  <section class="mt-8 border-l-4 border-marker pl-5">
+    <h2 class="font-display text-2xl">Bescheid Schritt für Schritt prüfen</h2>
+    <p class="mt-2">Wählen Sie Ihren Bescheid, vergleichen Sie die Angaben und speichern Sie offene Rückfragen als Textdatei.</p>
+    <ul class="mt-3 grid gap-3 sm:grid-cols-2">
+      {[
+        ['Arbeitslosengeld','arbeitslosengeld-bescheid'], ['Wohngeld','wohngeldbescheid'],
+        ['Rente','rentenbescheid'], ['BAföG','bafoeg-bescheid'], ['Elterngeld','elterngeldbescheid'],
+        ['Grundsicherungsgeld','grundsicherungsgeld-bescheid'], ['Aufhebung und Erstattung','aufhebungs-und-erstattungsbescheid']
+      ].map(([label, slug]) => <li><a class="underline" href={`/${slug}/#bescheidcheck`}>{label}</a></li>)}
+    </ul>
+  </section>
   <aside class="mt-8 rounded-xl border p-5">
     <h2 class="font-display text-xl">Bescheid für 2027 erhalten?</h2>
     <p class="mt-2">Vergleichen Sie den Bewilligungszeitraum mit dem Stand der jeweiligen Tabelle. Bei einem Jahreswechsel prüfen Sie beide Zeiträume getrennt. Die verlinkten Tabellen für 2026 zeigen die damaligen Beträge.</p>

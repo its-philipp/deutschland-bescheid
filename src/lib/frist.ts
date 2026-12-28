@@ -1,3 +1,5 @@
+import { landesfeiertag, type Land } from './landesfeiertage';
+
 /**
  * Die Widerspruchsfrist nach dem SGG — reine Rechenlogik, ohne Anzeige.
  *
@@ -37,6 +39,7 @@
 export interface FristEingabe {
   /** Tag der Aufgabe zur Post, wie im Bescheid angegeben (ISO). */
   aufgabeZurPost: string;
+  land?: Land;
   /** Bekanntgabe im Ausland → drei Monate statt einem (§ 84 Abs. 1 SGG). */
   imAusland?: boolean;
   /**
@@ -54,6 +57,7 @@ export interface FristErgebnis {
   fristbeginn: string;
   /** Letzter Tag, an dem der Widerspruch eingehen muss. */
   fristende: string;
+  feiertage: string[];
   fristendeVorVerschiebung: string;
   /** Kurzform des Wochentags, z. B. „Mo". */
   fristendeWochentag: string;
@@ -112,13 +116,17 @@ function bundesweiterFeiertag(d: Date): boolean {
   return [-2, 1, 39, 50].includes((d.getTime() - ostersonntag(d.getUTCFullYear())) / TAG);
 }
 
-// § 64 Abs. 3 SGG gilt hier nur für das Ende. Regionale Feiertage separat prüfen.
-function aufWerktag(d: Date): { datum: Date; verschoben: boolean } {
+// § 64 Abs. 3 SGG betrifft das Ende, die Bekanntgabe bleibt unverändert.
+function aufWerktag(d: Date, land?: Land) {
   let datum = d;
-  while ([0, 6].includes(datum.getUTCDay()) || bundesweiterFeiertag(datum)) {
+  const feiertage: string[] = [];
+  while (true) {
+    const regional = land && landesfeiertag(datum, land, ostersonntag(datum.getUTCFullYear()));
+    if (regional) feiertage.push(regional);
+    if (!regional && ![0, 6].includes(datum.getUTCDay()) && !bundesweiterFeiertag(datum)) break;
     datum = new Date(datum.getTime() + TAG);
   }
-  return { datum, verschoben: datum.getTime() !== d.getTime() };
+  return { datum, feiertage, verschoben: datum.getTime() !== d.getTime() };
 }
 
 export function berechneFrist(eingabe: FristEingabe): FristErgebnis {
@@ -142,12 +150,13 @@ export function berechneFrist(eingabe: FristEingabe): FristErgebnis {
   const roh = plusMonate(bekanntgabe, monate);
 
   // Schritt 5 — § 64 Abs. 3 SGG.
-  const { datum: fristende, verschoben } = aufWerktag(roh);
+  const { datum: fristende, verschoben, feiertage } = aufWerktag(roh, eingabe.land);
 
   return {
     bekanntgabe: zuIso(bekanntgabe),
     fristbeginn: zuIso(fristbeginn),
     fristendeVorVerschiebung: zuIso(roh),
+    feiertage,
     fristende: zuIso(fristende),
     fristendeWochentag: WOCHENTAGE[fristende.getUTCDay()],
     aufWerktagVerschoben: verschoben,

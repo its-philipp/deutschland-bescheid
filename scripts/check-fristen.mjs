@@ -107,3 +107,21 @@ for (const [aufgabeZurPost, roh, ende] of prueffaelle) {
   assert.equal(e.aufWerktagVerschoben, roh !== ende, aufgabeZurPost);
 }
 console.log(prueffaelle.length, 'zusätzliche Kalenderfälle bestanden.');
+
+const regionaleFaelle = [
+  ['2026-12-02', 'BY', '2027-01-07'],
+  ['2026-12-02', 'HH', '2027-01-06'],
+  ['2027-02-04', 'BE', '2027-03-09'],
+  ['2027-04-23', 'NW', '2027-05-28'],
+  ['2027-04-23', 'SN', '2027-05-27'],
+  ['2027-08-16', 'TH', '2027-09-21'],
+  ['2027-10-13', 'SN', '2027-11-18'],
+  ['2027-09-27', 'BY', '2027-11-02'],
+  ['2026-09-26', 'HH', '2026-10-30'],
+  ['2028-07-11', 'SL', '2028-08-16'],
+];
+for (const [aufgabeZurPost, land, ende] of regionaleFaelle) {
+  assert.equal(berechneFrist({ aufgabeZurPost, land }).fristende, ende, land);
+}
+console.log(regionaleFaelle.length, 'Landesfälle bestanden.');
+assert.equal(berechneFrist({ aufgabeZurPost: '2024-10-27', land: 'HH', belehrungFehltOderFalsch: true }).fristende, '2025-11-03');

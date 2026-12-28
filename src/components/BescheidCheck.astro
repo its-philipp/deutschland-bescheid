@@ -1,0 +1,60 @@
+<section id="bescheidcheck" class="mt-14" data-checkliste>
+  <slot name="kopf" />
+  <div class="mt-4 border-l-4 border-marker bg-paper p-4">
+    <p>Vergleichen Sie jeden Punkt mit Ihren Unterlagen. Markieren Sie Abweichungen für Ihre Rückfrage bei der Behörde. Ihre Auswahl bleibt bis zum Neuladen auf diesem Gerät.</p>
+    <p class="mt-3 font-semibold" role="status"></p>
+    <button class="mt-2 underline" type="button" data-filter>Nur offene Punkte anzeigen</button>
+    <button class="mt-2 ml-4 underline" type="button" data-reset>Zurücksetzen</button>
+  </div>
+  <slot />
+  <div class="mt-5" data-summary hidden>
+    <h3 class="font-display text-xl">Für die Rückfrage bei der Behörde</h3>
+    <ul class="mt-2 list-disc pl-5"></ul>
+    <p class="mt-3">Halten Sie Aktenzeichen, betroffene Monate und Belege bereit. Prüfen Sie die Rechtsbehelfsbelehrung und die <a href="/widerspruchsfrist/" class="underline">Frist</a> unabhängig von einer Rückfrage.</p>
+    <button type="button" class="mt-2 underline" data-download>Rückfragen als Text speichern</button>
+  </div>
+</section>
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-checkliste]')) {
+    const fields = [...root.querySelectorAll('select')];
+    const filter = root.querySelector<HTMLButtonElement>('[data-filter]')!;
+    const summary = root.querySelector<HTMLElement>('[data-summary]')!;
+    const list = summary.querySelector('ul')!;
+    let onlyOpen = false;
+    function update() {
+      list.replaceChildren();
+      let done = 0;
+      for (const field of fields) {
+        const row = field.closest('li')!;
+        if (field.value === 'ok') done++;
+        row.hidden = onlyOpen && field.value === 'ok';
+        if (field.value === 'ask') {
+          const item = document.createElement('li');
+          item.textContent = row.closest('article')!.querySelector('h3')!.textContent + ' – ' + row.querySelector('span')!.textContent;
+          list.append(item);
+        }
+      }
+      summary.hidden = !list.children.length;
+      root.querySelector('[role=status]')!.textContent =
+        `${done} von ${fields.length} geklärt · ${list.children.length} für Rückfragen markiert`;
+      filter.textContent = onlyOpen ? 'Alle Punkte anzeigen' : 'Nur offene Punkte anzeigen';
+      filter.setAttribute('aria-pressed', String(onlyOpen));
+    }
+    root.addEventListener('change', update);
+    filter.onclick = () => { onlyOpen = !onlyOpen; update(); };
+    root.querySelector<HTMLButtonElement>('[data-reset]')!.onclick = () => {
+      for (const field of fields) field.value = '';
+      onlyOpen = false;
+      update();
+    };
+    root.querySelector<HTMLButtonElement>('[data-download]')!.onclick = () => {
+      const lines = [...list.children].map(item => '• ' + item.textContent);
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(new Blob([document.title + '\n\n' + lines.join('\n')], {type:'text/plain;charset=utf-8'}));
+      link.download = 'Rueckfragen.txt';
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+    };
+    update();
+  }
+</script>

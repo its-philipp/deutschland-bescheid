@@ -1,3 +1,4 @@
+import { laender, type Land } from '../lib/landesfeiertage';
 import { useState } from 'preact/hooks';
 import { berechneFrist, tageBis } from '../lib/frist';
 import { isoLang } from '../lib/format';
@@ -28,6 +29,7 @@ import { isoLang } from '../lib/format';
 const heuteIso = () => new Date().toISOString().slice(0, 10);
 
 export default function FristRechner() {
+  const [land, setLand] = useState<Land | ''>('');
   const [datum, setDatum] = useState('');
   const [imAusland, setImAusland] = useState(false);
   const [belehrung, setBelehrung] = useState(false);
@@ -36,6 +38,7 @@ export default function FristRechner() {
   const ergebnis = gueltig
     ? berechneFrist({
         aufgabeZurPost: datum,
+        land: land || undefined,
         imAusland,
         belehrungFehltOderFalsch: belehrung,
       })
@@ -48,8 +51,7 @@ export default function FristRechner() {
         Wann wurde der Bescheid zur Post gegeben?
       </label>
       <p class="mt-1 text-[15px] text-ink-mute">
-        Das Datum steht meist oben rechts auf dem Schreiben. Wenn dort nur ein
-        Ausstellungsdatum steht, nehmen Sie dieses.
+        Verwenden Sie den Versandtag eines einfachen Inlandsbriefs. Das Ausstellungsdatum kann abweichen. Fragen Sie bei Unklarheit die Behörde und planen Sie vorsorglich mit dem früheren Termin.
       </p>
       <input
         id="aufgabe"
@@ -59,6 +61,16 @@ export default function FristRechner() {
         onInput={(e) => setDatum((e.currentTarget as HTMLInputElement).value)}
         class="mt-3 w-full max-w-xs border-[1.5px] border-ink bg-paper px-3 py-2.5 text-ink"
       />
+
+      <label class="mt-5 block font-semibold" for="land">Bundesland für das Fristende</label>
+      <select id="land" class="mt-2 w-full max-w-sm border bg-paper p-3" value={land}
+        onChange={e => setLand(e.currentTarget.value as Land | '')}>
+        <option value="">Nur bundesweite Feiertage</option>
+        {Object.entries(laender).map(([code, name]) => <option key={code} value={code}>{name}</option>)}
+      </select>
+      <p class="mt-2 text-sm text-ink-mute">Prüfen Sie, welches Land für den Eingang maßgeblich ist.
+        Örtliche Feiertage wie das Augsburger Friedensfest oder Fronleichnam in Teilen Sachsens
+        und Thüringens prüfen Sie separat. <a class="underline" href="https://www.bundesbank.de/de/aufgaben/unbarer-zahlungsverkehr/target/feiertagskalender-2027-749314">Kalender 2027 der Bundesbank</a></p>
 
       <fieldset class="mt-5">
         <legend class="text-[15px] font-semibold text-ink">Trifft eines davon zu?</legend>
@@ -130,7 +142,7 @@ export default function FristRechner() {
               </li>
               {ergebnis.aufWerktagVerschoben && (
                 <li class="flex flex-wrap justify-between gap-x-4 py-2">
-                  <span class="text-ink">{isoLang(ergebnis.fristendeVorVerschiebung)} entfällt wegen Wochenende oder Feiertag</span>
+                  <span class="text-ink">{isoLang(ergebnis.fristendeVorVerschiebung)} entfällt wegen Wochenende oder Feiertag{ergebnis.feiertage.length > 0 && " (" + ergebnis.feiertage.join(", ") + ")"}</span>
                   <span class="text-ink-mute">§ 64 Abs. 3 SGG</span>
                 </li>
               )}
@@ -142,8 +154,7 @@ export default function FristRechner() {
                 sind eine gesetzliche Annahme — kam der Bescheid nachweislich später, gilt der
                 tatsächliche Zugang, und im Zweifel muss die Behörde den Zugang beweisen
                 (§ 37 Abs. 2 Satz 3 SGB X). Der Rechner berücksichtigt Wochenenden und
-                bundesweite Feiertage. Prüfen Sie zusätzlich regionale Feiertage am maßgeblichen
-                Ort. Dann kann sich das Ende auf den nächsten Werktag verschieben.
+                bundesweite Feiertage{land ? " sowie landesweite Feiertage in " + laender[land] : ". Wählen Sie bei Bedarf ein Bundesland"}. Örtliche Sonderregeln können das Ende verschieben.
               </p>
             </div>
 

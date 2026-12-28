@@ -1,5 +1,7 @@
 ---
-import Icon from './Icon.astro';
+import BescheidCheck from '../components/BescheidCheck.astro';
+import Prueffrage from '../components/Prueffrage.astro';
+
 import type { Pruefpunkt } from '../data/bescheid';
 
 /**
@@ -24,14 +26,16 @@ interface Props {
 const { punkte, ueberschrift = 'Die Bausteine und ihre bekannten Fehlerstellen' } = Astro.props;
 ---
 
-<section class="mt-14">
+<BescheidCheck>
+    <div slot="kopf">
   <h2 class="font-display text-2xl text-ink">{ueberschrift}</h2>
   <p class="mt-3 max-w-prose text-ink-soft">
     Das Folgende sind allgemeine Hinweise auf Fehlerbilder, die bei diesem
     Bescheidtyp häufig vorkommen — kein Urteil über Ihren Bescheid.
   </p>
 
-  <div class="mt-6 flex flex-col gap-8">
+  </div>
+    <div class="mt-6 flex flex-col gap-8">
     {
       punkte.map((p) => (
         <article class="border-t-4 border-marker bg-paper p-5 sm:p-6">
@@ -40,10 +44,7 @@ const { punkte, ueberschrift = 'Die Bausteine und ihre bekannten Fehlerstellen' 
 
           <ul class="mt-4 flex flex-col gap-2">
             {p.pruefen.map((frage) => (
-              <li class="flex gap-2.5 text-[15px] text-ink">
-                <Icon name="pruefen" class="mt-1 h-4 w-4 shrink-0 text-marker" />
-                <span>{frage}</span>
-              </li>
+              <Prueffrage frage={frage} />
             ))}
           </ul>
 
@@ -52,4 +53,4 @@ const { punkte, ueberschrift = 'Die Bausteine und ihre bekannten Fehlerstellen' 
       ))
     }
   </div>
-</section>
+</BescheidCheck>
