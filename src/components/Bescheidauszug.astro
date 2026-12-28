@@ -56,19 +56,20 @@ function markiere(absatz: string): string {
     const roh = m.stelle.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     html = html.replace(
       roh,
-      `<mark class="hervorhebung bg-hervorhebung px-0.5 text-ink">${roh}<sup class="ml-0.5 font-sans text-[0.7em] font-semibold">${i + 1}</sup></mark>`,
+      `<a id="stelle-${i + 1}" href="#erklaerung-${i + 1}" class="underline decoration-dotted underline-offset-2"><mark class="hervorhebung bg-hervorhebung px-0.5 text-ink">${roh}<sup class="ml-0.5 font-sans text-[0.7em] font-semibold">${i + 1}</sup></mark></a>`,
     );
   });
   return html;
 }
 ---
 
-<figure class="bescheidauszug">
+<figure id="muster" class="bescheidauszug">
   <figcaption class="flex flex-wrap items-baseline gap-x-3 text-sm text-ink-mute">
     <span class="font-semibold text-ink">{titel}</span>
     <span>Musterschreiben — kein echter Bescheid</span>
   </figcaption>
 
+  <p class="mt-2 text-sm text-ink-soft">Wählen Sie eine markierte Stelle, um zur Erklärung zu springen.</p>
   <div class="mt-2 border border-rule bg-paper p-5 sm:p-7">
     {
       absaetze.map((absatz) => (
@@ -83,13 +84,13 @@ function markiere(absatz: string): string {
   <ol class="mt-4 flex flex-col divide-y divide-rule border-y border-rule">
     {
       markierungen.map((m, i) => (
-        <li class="flex gap-3 py-3">
-          <span
+        <li id={`erklaerung-${i + 1}`} class="flex scroll-mt-4 gap-3 py-3 target:bg-marker-tint">
+          <a href={`#stelle-${i + 1}`}
             class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-hervorhebung text-[13px] font-semibold text-ink"
-            aria-hidden="true"
+            aria-label={`Zurück zu Stelle ${i + 1} im Muster`}
           >
             {i + 1}
-          </span>
+          </a>
           <div class="min-w-0">
             <p class="text-[15px] text-ink">
               <span class="sr-only">Markierung {i + 1}: </span>

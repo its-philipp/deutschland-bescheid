@@ -66,11 +66,9 @@ const beispielOhneBelehrung = berechneFrist({
     Widerspruch gegen den BAföG-Bescheid — und wann ein anderer Weg der richtige ist
   </h1>
   <p class="mt-4 max-w-prose text-ink-soft">
-    Gegen einen BAföG-Bescheid gibt es nicht einen Weg, sondern fünf, und sie
-    haben verschiedene Fristen. Der Widerspruch ist der bekannteste — aber er
-    passt nur, wenn das Amt etwas falsch gemacht hat. Für die häufigste Lage,
-    ein gesunkenes Einkommen der Eltern, sieht das Gesetz einen eigenen Antrag
-    vor, und dessen Frist steht in keiner Rechtsbehelfsbelehrung.
+    Prüfen Sie im Berechnungsbogen zuerst, welches Einkommen das Amt angesetzt hat.
+    Eine falsch übernommene Zahl, ein späterer Einkommensverlust und ausbleibender Unterhalt
+    können dieselbe Lücke auf dem Konto hinterlassen. Für jede dieser Situationen gibt es einen eigenen Weg.
   </p>
   <p class="mt-3 max-w-prose text-[15px] text-ink-mute">{KEIN_EINSPRUCH}</p>
 
@@ -107,6 +105,37 @@ const beispielOhneBelehrung = berechneFrist({
       {' '}— dort steht, was das Amt angeben muss und wo bei diesem Bescheidtyp
       häufig Fehler sitzen.
     </p>
+  </section>
+
+  <section id="elterneinkommen" class="mt-10 max-w-prose">
+    <h2 class="font-display text-2xl">Warum steht im Bescheid für 2026 das Einkommen von 2024?</h2>
+    <p class="mt-3">Leas Bewilligungszeitraum läuft von Oktober 2026 bis September 2027.
+      Für die Eltern zählt nach <a class="underline" href="https://www.gesetze-im-internet.de/baf_g/__24.html">§ 24 Abs. 1 BAföG</a>{' '}
+      grundsätzlich das vorletzte Kalenderjahr vor dem Beginn dieses Zeitraums.
+      Das ist 2024, auch für die Monate im Jahr 2027. Was passiert, wenn der angerechnete Betrag fehlt?</p>
+    <h3 class="mt-5 font-display text-xl">Der Vater arbeitet inzwischen in Kurzarbeit</h3>
+    <p class="mt-2">Lea legt die Abrechnungen ab Oktober und die Bescheinigung über die Kurzarbeit nebeneinander.
+      Wie hoch wird das Einkommen voraussichtlich bis einschließlich September sein?
+      Ein einzelner schwacher Monat reicht für die Prognose über den gesamten Zeitraum nicht aus.
+      Bei voraussichtlich wesentlich niedrigerem Einkommen kann Lea eine Aktualisierung nach § 24 Abs. 3 BAföG beantragen.
+      Die Förderung steht dann zunächst unter Rückforderungsvorbehalt.
+      Steigt das Einkommen wieder, kann sich bei der endgültigen Rechnung eine Rückzahlung ergeben.</p>
+    <h3 class="mt-5 font-display text-xl">Das Einkommen stimmt, aber der Unterhalt bleibt aus</h3>
+    <p class="mt-2">Lea notiert je Monat den angerechneten Unterhalt, die tatsächlich erhaltenen Zahlungen
+      und die offene Differenz. Kontoauszüge und die bisherige Korrespondenz helfen ihr, den Ausfall glaubhaft zu machen.
+      Ist die Ausbildung dadurch gefährdet, kommt eine{' '}
+      <a class="underline" href="https://www.gesetze-im-internet.de/baf_g/__36.html">Vorausleistung nach § 36 BAföG</a>{' '}
+      in Betracht. Das Amt hört dazu grundsätzlich die Eltern an.</p>
+    <h3 class="mt-5 font-display text-xl">Ein Betrag erscheint zweimal</h3>
+    <p class="mt-2">Lea markiert im Steuerbescheid die betroffene Einkunftsart und im Berechnungsbogen beide Fundstellen.
+      Ein Wert kann aus einer Einzelzeile in eine Zwischensumme übernommen worden sein.
+      Erst der Rechenweg zeigt, ob er tatsächlich zweimal in die Summe einging.
+      Bei einem möglichen Rechenfehler prüft Lea sofort die Rechtsbehelfsbelehrung.</p>
+    <p class="mt-4 border-l-4 border-marker pl-4"><strong>Zwei Fristen getrennt notieren.</strong>{' '}
+      Für Aktualisierung und Vorausleistung endet der Bewilligungszeitraum im Beispiel am 30. September 2027.
+      Später gestellte Anträge bleiben unberücksichtigt. Die Frist für Widerspruch oder Klage
+      gegen den Bescheid kann viel früher ablaufen. Eine Rückfrage hält sie nicht an.</p>
+
   </section>
 
   <div class="mt-10">

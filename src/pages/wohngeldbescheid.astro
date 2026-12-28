@@ -1,4 +1,5 @@
 ---
+import Fehlerfall from '../components/Fehlerfall.astro';
 import Mietvergleich from '../components/Mietvergleich.tsx';
 import { muster } from '../data/beispielwerte';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -106,6 +107,8 @@ const basis = Math.min(muster.miete, deckel);
       ]}
     />
   </div>
+
+  <Fehlerfall thema="wohngeld" />
 
   <div class="mt-10">
     <AdSlot />

@@ -113,9 +113,9 @@
       "bestandteil": "Bedarf für Unterkunft und Heizung",
       "legal_basis": "§ 22 SGB II",
       "pruefen": [
-        "Läuft noch die Karenzzeit? Dann sind die tatsächlichen Kosten anzuerkennen, nicht die Angemessenheitsgrenze.",
+        "Welche Beträge entfallen auf die Unterkunft und welche auf die Heizung? Für welchen Zeitraum hat das Jobcenter die Karenzzeit berücksichtigt?",
         "Wurde die Karenzzeit um Monate ohne Leistungsbezug verlängert?",
-        "Wird die Grenze des Eineinhalbfachen überhaupt überschritten? Unterhalb davon greift die Karenzzeit uneingeschränkt.",
+        "Welchen örtlichen Vergleichswert nennt das Jobcenter? Welche Begrenzung und welche Ausnahmen hat es im Einzelfall geprüft?",
         "Nach der Karenzzeit: liegt eine Kostensenkungsaufforderung vor, und sind die sechs Monate schon abgelaufen — gerechnet ab dem Ende der Karenzzeit, nicht ab Leistungsbeginn?",
         "Bei einer zu hohen Miete: hat der Träger zur Rüge nach der Mietpreisbremse aufgefordert, statt nur zu kürzen?"
       ],
@@ -123,7 +123,7 @@
       "karenzzeit": {
         "legal_basis": "§ 22 Abs. 1 Sätze 2 bis 5 SGB II",
         "dauer": "ein Jahr ab Beginn des Monats, für den erstmals Leistungen bezogen werden",
-        "wirkung": "In der Karenzzeit werden die Aufwendungen für die Unterkunft in tatsächlicher Höhe anerkannt, ohne Angemessenheitsprüfung.",
+        "wirkung": "Für die Unterkunft zählen in der Karenzzeit grundsätzlich die tatsächlichen Kosten. Grenzen und Ausnahmen nach § 22 Abs. 1 sind zu prüfen. Für die Heizung gilt die Karenzzeit nicht.",
         "verlaengerung": "Wird der Leistungsbezug in der Karenzzeit für mindestens einen Monat unterbrochen, verlängert sie sich um die vollen Monate ohne Bezug.",
         "neubeginn": "Eine neue Karenzzeit beginnt, wenn zuvor mindestens drei Jahre keine Leistungen nach dem SGB II oder SGB XII bezogen wurden.",
         "grenze_trotz_karenzzeit": "Aufwendungen werden nicht anerkannt, soweit sie mehr als das Eineinhalbfache der abstrakt angemessenen Aufwendungen betragen (§ 22 Abs. 1 Satz 6).",

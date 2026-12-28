@@ -1,4 +1,5 @@
 ---
+import Fehlerfall from '../components/Fehlerfall.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AdSlot from '../components/AdSlot.astro';
 import Bescheidauszug from '../components/Bescheidauszug.astro';
@@ -83,6 +84,33 @@ const ganzeEuro = (n: number) => euro(n).replace(',00', '');
       markierungen={MUSTERAUSZUG.markierungen}
     />
   </div>
+
+  <Fehlerfall thema="elterngeld" />
+
+  <section id="antragseingang" class="mt-10 max-w-prose">
+    <h2 class="font-display text-2xl">Wie ein Tag beim Antrag einen ganzen Lebensmonat ausmachen kann</h2>
+    <p class="mt-3">Nehmen wir das Geburtsdatum aus dem Muster, den 14. Juni 2026.
+      Ein Elternteil beantragt erstmals Basiselterngeld ab der Geburt. Vergleichen Sie zwei mögliche
+      Eingangstage bei der Elterngeldstelle. Für die Rückwirkung zählt nach{' '}
+      <a class="underline" href="https://www.gesetze-im-internet.de/beeg/__7.html">§ 7 Abs. 1 BEEG</a>{' '}
+      der Eingang des Antrags. Das Datum der Unterschrift allein belegt diesen Tag nicht.</p>
+    <ol class="my-4 divide-y divide-rule border-y border-rule">
+      {['14. Juni bis 13. Juli', '14. Juli bis 13. August', '14. August bis 13. September',
+        '14. September bis 13. Oktober', '14. Oktober bis 13. November'].map((zeit, i) =>
+        <li class="flex flex-wrap justify-between gap-x-3 py-2"><strong>{i + 1}. Lebensmonat</strong><span>{zeit}</span></li>)}
+    </ol>
+    <h3 class="font-display text-xl">Eingang am 13. Oktober</h3>
+    <p class="mt-2">Der vierte Lebensmonat läuft noch. Die drei vorangegangenen Lebensmonate sind der erste,
+      zweite und dritte. Damit kann die Rückwirkung bis zur Geburt reichen.</p>
+    <h3 class="mt-4 font-display text-xl">Eingang am 14. Oktober</h3>
+    <p class="mt-2">Jetzt läuft der fünfte Lebensmonat. Rückwirkend erfasst sind die Lebensmonate zwei bis vier.
+      Der erste fällt heraus, obwohl beide Anträge im selben Kalendermonat eingegangen wären.</p>
+    <p class="mt-4 border-l-4 border-marker pl-4"><strong>Wenn der erste Monat fehlt,</strong>{' '}
+      legen Sie die Eingangsbestätigung neben die beantragten Lebensmonate und die Zahlungstabelle.
+      Ist der Monat aufgeführt, aber der Zahlbetrag niedrig oder null? Prüfen Sie dann die Zeile
+      für Mutterschaftsleistungen. Die Rückwirkungsgrenze allein sagt noch nichts über die Auszahlung aus.</p>
+
+  </section>
 
   <div class="mt-10">
     <AdSlot />

@@ -1,4 +1,5 @@
 ---
+import Fehlerfall from '../components/Fehlerfall.astro';
 import Quellen from '../components/Quellen.astro';
 import BescheidCheck from '../components/BescheidCheck.astro';
 import Prueffrage from '../components/Prueffrage.astro';
@@ -55,9 +56,9 @@ const bedarf = stufe1.betrag + muster.unterkunft;
     <Bescheidauszug
       titel="Aus einem Bewilligungsbescheid"
       absaetze={[
-        'Sehr geehrte Damen und Herren, auf Ihren Antrag vom 12.03.2026 bewillige ich Ihnen für die Zeit vom 01.04.2026 bis 31.03.2027 Grundsicherungsgeld nach dem Zweiten Buch Sozialgesetzbuch.',
+        'Sehr geehrte Damen und Herren, auf Ihren Antrag vom 12.09.2026 bewillige ich Ihnen für die Zeit vom 01.09.2026 bis 28.02.2027 Grundsicherungsgeld nach dem Zweiten Buch Sozialgesetzbuch.',
         'Der Berechnung liegt der Regelbedarf nach § 20 Abs. 2 SGB II zugrunde. Daneben werden die Bedarfe für Unterkunft und Heizung nach § 22 SGB II in tatsächlicher Höhe berücksichtigt, soweit sie angemessen sind.',
-        'Auf den Gesamtbedarf ist Ihr Einkommen nach § 11b SGB II anzurechnen. Der Bewilligungszeitraum umfasst zwölf Monate; die Leistung wird vorläufig bewilligt, da Ihr Einkommen schwankt.',
+        'Auf den Gesamtbedarf ist Ihr bereinigtes Einkommen anzurechnen. Die Leistung wird vorläufig bewilligt, da Ihr Einkommen schwankt.',
       ]}
       markierungen={[
         {
@@ -69,18 +70,20 @@ const bedarf = stufe1.betrag + muster.unterkunft;
         {
           stelle: 'in tatsächlicher Höhe berücksichtigt, soweit sie angemessen sind',
           erklaerung:
-            'Hier steckt die häufigste Streitfrage. In der Karenzzeit nach einem Neuantrag sind die tatsächlichen Kosten anzuerkennen, nicht die Angemessenheitsgrenze. Prüfen Sie, ob die Karenzzeit noch läuft.',
+            'Trennen Sie die Unterkunft von den Heizkosten. Die Karenzzeit betrifft die Unterkunft. Auch dann können Grenzen gelten, etwa bei mehr als dem Eineinhalbfachen der örtlich angemessenen Kosten. Prüfen Sie die Begründung und mögliche Ausnahmen, besonders bei Kindern im Haushalt.',
           fundstelle: '§ 22 SGB II',
         },
         {
           stelle: 'vorläufig bewilligt',
           erklaerung:
-            'Vorläufig heißt: Es kommt später eine abschließende Entscheidung, und die kann eine Nachzahlung oder eine Rückforderung bedeuten. Legen Sie Ihre Einkommensnachweise für den ganzen Zeitraum beiseite.',
+            'Bewahren Sie die Lohnabrechnungen für jeden Monat auf. Weicht der tatsächliche Anspruch ab, kann die abschließende Berechnung eine Nachzahlung oder Erstattung ergeben. Unter den Voraussetzungen des § 41a Abs. 5 können vorläufige Leistungen auch ohne weiteren Bescheid als abschließend festgesetzt gelten.',
           fundstelle: '§ 41a SGB II',
         },
       ]}
     />
   </div>
+
+  <Fehlerfall thema="grundsicherung" />
 
   <div class="mt-10">
     <AdSlot />

@@ -503,11 +503,11 @@
   ],
   "musterauszug": {
     "absaetze": [
-      "Sie haben ab dem [Datum] Anspruch auf Arbeitslosengeld. Die Dauer Ihres Anspruchs beträgt [Anzahl] Kalendertage. Sie richtet sich nach der Dauer Ihrer Versicherungspflichtverhältnisse innerhalb der erweiterten Rahmenfrist und nach dem Lebensalter, das Sie bei der Entstehung des Anspruchs vollendet hatten.",
-      "Der Berechnung liegt ein tägliches Bemessungsentgelt von [Betrag] Euro zugrunde. Es wurde aus den Entgeltabrechnungszeiträumen der letzten zwölf Monate vor Ihrem Ausscheiden ermittelt. Für die Lohnsteuer wurde die Lohnsteuerklasse 3 berücksichtigt, die zu Beginn des Jahres, in dem der Anspruch entstanden ist, gebildet war.",
-      "Das Arbeitslosengeld beträgt 67 Prozent des Leistungsentgelts (erhöhter Leistungssatz). Das Leistungsentgelt ergibt sich aus dem Bemessungsentgelt nach Abzug der Sozialversicherungspauschale, der Lohnsteuer und des Solidaritätszuschlags. Der tägliche Leistungsbetrag beträgt [Betrag] Euro; für einen vollen Kalendermonat wird er mit 30 Tagen angesetzt."
+      "Sie haben ab dem 10. Februar 2026 Anspruch auf Arbeitslosengeld. Die Dauer Ihres Anspruchs beträgt 360 Kalendertage. Sie richtet sich nach der Dauer Ihrer Versicherungspflichtverhältnisse innerhalb der erweiterten Rahmenfrist und nach dem Lebensalter, das Sie bei der Entstehung des Anspruchs vollendet hatten.",
+      "Das tägliche Bemessungsentgelt wurde aus den Entgeltabrechnungszeiträumen der letzten zwölf Monate vor Ihrem Ausscheiden ermittelt. Für die Lohnsteuer wurde die Lohnsteuerklasse 3 berücksichtigt, die zu Beginn des Jahres, in dem der Anspruch entstanden ist, gebildet war.",
+      "Das Arbeitslosengeld beträgt 67 Prozent des Leistungsentgelts (erhöhter Leistungssatz). Das Leistungsentgelt ergibt sich aus dem Bemessungsentgelt nach Abzug der Sozialversicherungspauschale, der Lohnsteuer und des Solidaritätszuschlags. Für einen vollen Kalendermonat wird der tägliche Leistungsbetrag mit 30 Tagen angesetzt."
     ],
-    "hinweis": "Erfundener, neutraler Mustertext; Platzhalter in eckigen Klammern stehen für Daten und Beträge, die in einem echten Bescheid ausgefüllt sind. Wortlaut und Aufbau echter Bescheide der Agenturen für Arbeit können abweichen.",
+    "hinweis": "Der Auszug ist gekürzt. Im Original finden Sie den täglichen Leistungsbetrag meist in der Berechnung oder der Zahlungsübersicht.",
     "markierungen": [
       {
         "stelle": "Entgeltabrechnungszeiträumen der letzten zwölf Monate",

@@ -1,0 +1,22 @@
+---
+import { faelle } from '../data/fehlerfaelle';
+
+interface Props { thema: keyof typeof faelle }
+const fall = faelle[Astro.props.thema];
+---
+<section id="aktenvergleich" class="mt-8 max-w-prose border-l-4 border-marker bg-paper p-5 sm:p-6">
+  <p class="text-sm font-semibold text-marker">Übungsfall mit fiktiven Unterlagen</p>
+  <h2 class="mt-1 font-display text-2xl">{fall.titel}</h2>
+  <dl class="my-4 space-y-3">
+    <div><dt class="font-semibold">Im Bescheid</dt><dd>{fall.bescheid}</dd></div>
+    <div><dt class="font-semibold">In den Unterlagen</dt><dd>{fall.beleg}</dd></div>
+  </dl>
+  <details class="border-t border-rule pt-3">
+    <summary class="cursor-pointer font-semibold underline underline-offset-2">Auflösung und Rückfrage anzeigen</summary>
+    <p class="mt-3">{fall.aufloesung}</p>
+    <h3 class="mt-4 font-semibold">So können Sie nachfragen</h3>
+    <blockquote class="mt-1">„{fall.frage}“</blockquote>
+    <p class="mt-3 text-sm">Eine Rückfrage wahrt keine Rechtsbehelfsfrist.</p>
+    <a class="mt-3 inline-block underline" href={`https://www.gesetze-im-internet.de/${fall.quelle}.html`}>{fall.norm}</a>
+  </details>
+</section>

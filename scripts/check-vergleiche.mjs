@@ -13,6 +13,42 @@ try {
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), path);
     return page.locator(selector);
   }
+  await page.goto(server.base);
+  const links = await page.locator('a[href$="#aktenvergleich"]').evaluateAll(
+    nodes => nodes.map(node => node.href)
+  );
+  assert.equal(new Set(links).size, 7);
+  for (const link of links) {
+    await page.goto(link);
+    const fall = page.locator('#aktenvergleich');
+    await fall.locator('summary').click();
+    assert.ok(await fall.locator('blockquote').isVisible(), link);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), link);
+    const stellen = page.locator('#muster mark');
+    assert.equal(await stellen.count(), await page.locator('#muster li').count(), link);
+    for (let i = 1; i <= await stellen.count(); i++) {
+      await page.locator('#stelle-' + i).click();
+      assert.equal(await page.locator(':target').getAttribute('id'), 'erklaerung-' + i);
+      await page.locator('#erklaerung-' + i + ' a').click();
+      assert.equal(await page.locator(':target').getAttribute('id'), 'stelle-' + i);
+    }
+  }
+  console.log('Sieben Übungsfälle und ihre Musterverweise geprüft.');
+
+  await open('/arbeitslosengeld-bescheid/', 'input[type=date]');
+  const zahlung = page.locator('#auszahlung');
+  const daten = zahlung.locator('input[type=date]');
+  const ergebnis = zahlung.getByRole('status');
+  await daten.first().fill('2026-02-01');
+  await daten.last().fill('2026-02-28');
+  await zahlung.getByLabel('Täglicher Leistungsbetrag', {exact:false}).fill('42,50');
+  assert.match(await ergebnis.innerText(), /30 Tage.*1.275,00/);
+  await daten.first().fill('2026-02-10');
+  await zahlung.getByLabel('Gutschrift', {exact:false}).fill('800');
+  assert.match(await ergebnis.innerText(), /19 Tage.*807,50.*7,50.€ darunter/s);
+  await daten.last().fill('2026-03-01');
+  assert.match(await ergebnis.innerText(), /Monatsende/);
+
   const miete = await open('/wohngeldbescheid/', '#mietvergleich');
   const status = root => root.getByRole('status').innerText();
   assert.equal(await miete.locator('select').last().inputValue(), 'IV');

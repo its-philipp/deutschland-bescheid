@@ -1,4 +1,5 @@
 ---
+import Fehlerfall from '../components/Fehlerfall.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { jahrAus } from '../lib/jahr';
 import AdSlot from '../components/AdSlot.astro';
@@ -138,7 +139,7 @@ const zuhause = nachFundstelle(BEDARFSSAETZE.wohnzuschlag, '§ 13 Abs. 2 Nr. 1')
         {
           stelle: 'Einkommensverhältnisse im vorletzten Kalenderjahr',
           erklaerung:
-            'Hier steckt der häufigste Fehler — und er ist keiner des Amtes. Ist das Einkommen der Eltern heute wesentlich niedriger, zählt das nur auf besonderen Antrag nach § 24 Abs. 3, und der ist nach Ende des Bewilligungszeitraums unwiderruflich verloren.',
+            'Für den Beginn im Oktober 2026 zählt grundsätzlich 2024. Ist das Einkommen im Bewilligungszeitraum voraussichtlich wesentlich niedriger, kann bis zu dessen Ende eine Aktualisierung beantragt werden.',
           fundstelle: '§ 24 Abs. 1 und 3 BAföG',
         },
         {
@@ -150,6 +151,8 @@ const zuhause = nachFundstelle(BEDARFSSAETZE.wohnzuschlag, '§ 13 Abs. 2 Nr. 1')
       ]}
     />
   </div>
+
+  <Fehlerfall thema="bafoeg" />
 
   <div class="mt-10">
     <AdSlot />

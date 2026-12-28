@@ -1,4 +1,6 @@
 ---
+import Fehlerfall from '../components/Fehlerfall.astro';
+import { muster } from '../data/beispielwerte';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { jahrAus } from '../lib/jahr';
 import AdSlot from '../components/AdSlot.astro';
@@ -39,6 +41,9 @@ import {
  * der Anlage 1 zum SGB VI, und die Grenze ist beabsichtigt: Eine Rechnung, die
  * einen Betrag nennt, wäre eine Aussage über den Einzelfall.
  */
+const { monateVorzeitig, entgeltpunkte } = muster.rente;
+const faktor = 1 - monateVorzeitig * ZUGANGSFAKTOR.abschlag_je_monat;
+const persoenlich = entgeltpunkte * faktor;
 const einEntgeltpunkt = RENTENWERT.betrag_eur;
 ---
 
@@ -105,6 +110,34 @@ const einEntgeltpunkt = RENTENWERT.betrag_eur;
       ]}
     />
   </div>
+
+  <Fehlerfall thema="rente" />
+
+  <section id="abschlag" class="mt-10 max-w-prose">
+    <h2 class="font-display text-2xl">Wie viele Monate stecken im Zugangsfaktor 0,904?</h2>
+    <p class="mt-3">Im Muster beginnt die Altersrente am 1. September 2026.
+      Angenommen, diese Rente könnte ab Mai 2029 ohne Abschlag beginnen.
+      Von September bis Dezember 2026 sind es vier Monate, dazu kommen zwei volle Jahre
+      und Januar bis April 2029. Das ergibt {monateVorzeitig} Monate.</p>
+    <ol class="my-4 list-decimal space-y-3 pl-5 tabular-nums">
+      <li><strong>Abschlag ermitteln.</strong> Für Punkte, die erstmals in dieser vorgezogenen Altersrente
+        berücksichtigt werden, sinkt der Faktor nach{' '}
+        <a class="underline" href="https://www.gesetze-im-internet.de/sgb_6/__77.html">§ 77 Abs. 2 SGB VI</a>{' '}
+        um {ZUGANGSFAKTOR.abschlag_je_monat.toLocaleString('de-DE')} je Monat.{' '}
+        {monateVorzeitig} Monate ergeben {(100 * (1 - faktor)).toLocaleString('de-DE')} % Abschlag.</li>
+      <li><strong>Persönliche Entgeltpunkte prüfen.</strong> Aus angenommenen {entgeltpunkte} Punkten werden{' '}
+        {entgeltpunkte} × {faktor.toLocaleString('de-DE')} = {persoenlich.toLocaleString('de-DE')} persönliche Entgeltpunkte.
+        Wenn diese bereits im Bescheid stehen, ist der Abschlag darin enthalten. Ein zweiter Abzug wäre doppelt.</li>
+      <li><strong>Bruttorente vergleichen.</strong> Bei Rentenartfaktor 1 und dem Rentenwert vom{' '}
+        {isoToGerman(RENTENWERT.gilt_ab)} ergeben sich {persoenlich.toLocaleString('de-DE')} × {euro(einEntgeltpunkt)}{' '}
+        = <strong>{euro(persoenlich * einEntgeltpunkt)}</strong> im Monat. Vergleichen Sie das mit dem
+        Monatsbetrag vor Abzügen. Die Überweisung kann etwa durch Kranken- und Pflegeversicherungsbeiträge niedriger sein.</li>
+    </ol>
+    <p>Weicht der Faktor ab, suchen Sie in der Anlage zuerst nach dem Monat des abschlagsfreien Beginns
+      für Ihre Rentenart. Bei einer früheren Rente können für einzelne Punkte andere Faktoren gelten.
+      Dann hilft die Frage „Welche Entgeltpunkte wurden mit welchem Zugangsfaktor berücksichtigt?“</p>
+
+  </section>
 
   <div class="mt-10">
     <AdSlot />

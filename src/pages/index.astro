@@ -38,14 +38,28 @@ const jahr = REGELBEDARF.gueltig_ab.slice(0, 4);
     Für den Fristbeginn zählt die Bekanntgabe. Das Datum oben im Brief
     ist oft ein anderes.
   </p>
-  <nav class="mt-4 flex flex-wrap gap-x-5 gap-y-2" aria-label="Beträge prüfen">
-    <a class="underline" href="/wohngeldbescheid/#mietvergleich">Wohngeldmiete nachrechnen (2025/26)</a>
-    <a class="underline" href="/aufhebungs-und-erstattungsbescheid/#erstattungsvergleich">Jobcenter-Rückforderung prüfen</a>
-  </nav>
-
   <div class="mt-8">
     <FristRechner client:load />
   </div>
+
+  <nav class="mt-10" aria-labelledby="fallbeispiele">
+    <h2 id="fallbeispiele" class="font-display text-2xl">Was fällt Ihnen im Bescheid auf?</h2>
+    <ul class="mt-4 grid gap-3 sm:grid-cols-2">
+      {[
+        ['Arbeitslosengeld', 'Warum sind Februar und März gleich hoch?', '/arbeitslosengeld-bescheid/#auszahlung'],
+        ['Rente', 'Wie viel Abschlag steckt im Faktor 0,904?', '/rentenbescheid/#abschlag'],
+        ['Elterngeld', 'Warum fehlt der erste Lebensmonat?', '/elterngeldbescheid/#antragseingang'],
+        ['BAföG', 'Meine Eltern verdienen inzwischen weniger', '/bafoeg-bescheid-widerspruch/#elterneinkommen'],
+        ['Wohngeld', 'Welche Miete zählt für 2025 und 2026?', '/wohngeldbescheid/#mietvergleich'],
+        ['Jobcenter', 'Stimmt die Summe der Rückforderung?', '/aufhebungs-und-erstattungsbescheid/#erstattungsvergleich'],
+      ].map(([thema, frage, ziel]) => (
+        <li><a href={ziel} class="block h-full border border-rule bg-paper p-4 hover:border-marker">
+          <span class="block text-sm font-medium text-marker">{thema}</span>
+          <span class="mt-1 block underline underline-offset-2">{frage}</span>
+        </a></li>
+      ))}
+    </ul>
+  </nav>
 
   <div class="mt-10">
     <AdSlot />
@@ -53,13 +67,22 @@ const jahr = REGELBEDARF.gueltig_ab.slice(0, 4);
 
   <section class="mt-8 border-l-4 border-marker pl-5">
     <h2 class="font-display text-2xl">Bescheid Schritt für Schritt prüfen</h2>
-    <p class="mt-2">Wählen Sie Ihren Bescheid, vergleichen Sie die Angaben und speichern Sie offene Rückfragen als Textdatei.</p>
+    <p class="mt-2">Lesen Sie die markierten Sätze im Muster, vergleichen Sie zwei fiktive Unterlagen oder gehen Sie direkt zur Checkliste für Ihren eigenen Bescheid.</p>
     <ul class="mt-3 grid gap-3 sm:grid-cols-2">
       {[
         ['Arbeitslosengeld','arbeitslosengeld-bescheid'], ['Wohngeld','wohngeldbescheid'],
         ['Rente','rentenbescheid'], ['BAföG','bafoeg-bescheid'], ['Elterngeld','elterngeldbescheid'],
         ['Grundsicherungsgeld','grundsicherungsgeld-bescheid'], ['Aufhebung und Erstattung','aufhebungs-und-erstattungsbescheid']
-      ].map(([label, slug]) => <li><a class="underline" href={`/${slug}/#bescheidcheck`}>{label}</a></li>)}
+      ].map(([label, slug]) => (
+        <li class="border-t border-rule py-2">
+          <h3 class="font-semibold">{label}</h3>
+          <div class="mt-2 flex flex-wrap gap-x-4 gap-y-2">
+            {[
+              ['Muster', 'muster'], ['Übungsfall', 'aktenvergleich'], ['Checkliste', 'bescheidcheck']
+            ].map(([text, id]) => <a class="underline underline-offset-2" href={`/${slug}/#${id}`}>{text}<span class="sr-only"> für {label}</span></a>)}
+          </div>
+        </li>
+      ))}
     </ul>
   </section>
   <aside class="mt-8 rounded-xl border p-5">
